@@ -6,7 +6,7 @@
     <a href="https://github.com/ph7ti/port_openwrt_to_pa200"><img src="https://img.shields.io/badge/Parent%20Project-PA--200%20OpenWrt-00a8e8?style=flat-square" alt="Parent Project" /></a>
     <img src="https://img.shields.io/badge/Arch-mips64__octeonplus%20(BE)-10b981?style=flat-square" alt="MIPS64 OcteonPlus" />
     <img src="https://img.shields.io/badge/Base%20OS-OpenWrt%2024.10%20Lite-0ea5e9?style=flat-square" alt="OpenWrt Lite" />
-    <img src="https://img.shields.io/badge/Verified%20Apps-81-22c55e?style=flat-square" alt="Verified Apps" />
+    <img src="https://img.shields.io/badge/Verified%20Apps-95-22c55e?style=flat-square" alt="Verified Apps" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
   </p>
 </div>
@@ -61,7 +61,7 @@ Many recipes here adapt concepts, configurations, and application choices from `
 
 ---
 
-## Verified Catalog (81 Apps Across 10 Categories)
+## Verified Catalog (95 Apps Across 10 Categories)
 
 Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** (Palo Alto PA-200, Cavium Octeon II CN6320, OpenWrt 24.10):
 
@@ -69,6 +69,7 @@ Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **VPN & Network** | `chrony` | Chrony Stratum NTP Server | 128M | `123/udp` | Ultra-accurate LAN NTP time server and NTS client serving RFC1918 subnets over UDP 123. |
 | **VPN & Network** | `cloudflared` | Cloudflare Tunnel | 256M | - | Zero-Trust Cloudflare Tunnel daemon to securely publish internal LAN services without opening WAN ports. |
+| **VPN & Network** | `ddns-client` | DDNS Client (OpenWrt) | 128M | - | Native OpenWrt ddns-scripts Dynamic DNS updater supporting Cloudflare, DuckDNS, No-IP, Porkbun, GoDaddy, and RFC2136. |
 | **VPN & Network** | `frp` | FRP Fast Reverse Proxy | 128M | `7000/tcp`, `7500/tcp` (Web `:7500/`) | High-performance NAT traversal and reverse tunnel server (frps :7000) with built-in Web Dashboard (:7500). |
 | **VPN & Network** | `kea-dhcp` | ISC Kea DHCP4 + REST API | 256M | `67/udp`, `8000/tcp` | Modern ISC Kea DHCPv4 server and HTTP Control Agent API (safely bound to loopback until configured for LAN). |
 | **VPN & Network** | `keepalived` | Keepalived VRRP HA | 128M | - | VRRP High-Availability virtual IP failover and health-checker for redundant gateways and proxies. |
@@ -95,25 +96,33 @@ Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** 
 | **Proxy** | `tor-privoxy` | Tor + Privoxy Gateway | 256M | `8118/tcp`, `9050/tcp` | Isolated Tor anonymity router exposing LAN SOCKS5 (:9050) and HTTP proxy via Privoxy (:8118). |
 | **Proxy** | `xray-core` | Xray-core Proxy Platform | 256M | `1080/tcp`, `1081/tcp` | Project X VLESS/XTLS/Reality multiprotocol proxy exposing mixed SOCKS5 (:1080) and HTTP (:1081) listeners. |
 | **Productivity & Tools** | `baikal` | Baikal CalDAV/CardDAV | 256M | `80/tcp` (Web `:80/admin/`) | Lightweight SabreDAV CalDAV & CardDAV server (PHP 8.3 + SQLite) with web admin console for Apple/Android sync. |
+| **Productivity & Tools** | `cinny` | Cinny (Matrix Web) | 128M | `80/tcp` (Web `:80/`) | Minimalist, fast and sleek Matrix web client SPA served directly via Nginx (connects to any Matrix homeserver). |
 | **Productivity & Tools** | `cyberchef` | CyberChef (GCHQ) | 128M | `80/tcp` (Web `:80/`) | Offline GCHQ Cyber Swiss Army Knife for crypto, TLS/ASN.1, CIDR/IP, regex, Base64, hex, and log analysis. |
 | **Productivity & Tools** | `dokuwiki` | DokuWiki | 256M | `80/tcp` (Web `:80/install.php`) | Zero-database flat-file technical wiki (PHP 8.3) ideal for network documentation, topologies, and runbooks. |
 | **Productivity & Tools** | `dolibarr` | Dolibarr ERP & CRM | 512M | `80/tcp` (Web `:80/`) | Complete open-source business ERP & CRM (invoicing, inventory, tickets, HR, accounting) with embedded MariaDB 11.4. |
 | **Productivity & Tools** | `freshrss` | FreshRSS Aggregator | 256M | `80/tcp` (Web `:80/`) | Fast self-hosted RSS/Atom news aggregator (PHP 8.3 + SQLite) with mobile app API support. |
+| **Productivity & Tools** | `glpi` | GLPI 12 (ITSM & Assets) | 1024M | `80/tcp` (Web `:80/`) | Enterprise IT Service Management (ITSM), ITIL helpdesk, and hardware/software CMDB asset inventory (Nginx + PHP 8.3 + MariaDB). |
 | **Productivity & Tools** | `grav` | Grav Flat-File CMS | 256M | `80/tcp` (Web `:80/`) | Fast Markdown flat-file website & knowledge CMS bundled with the Grav Admin Dashboard plugin. |
 | **Productivity & Tools** | `grocy` | Grocy Household ERP | 256M | `80/tcp` (Web `:80/`) | Self-hosted pantry, inventory, chore, equipment manual, and barcode/shopping-list ERP (PHP 8.3 + SQLite). |
 | **Productivity & Tools** | `homer` | Homer Dashboard | 128M | `80/tcp` (Web `:80/`) | Ultra-lightweight YAML homelab startpage and dashboard to organize all PA-200 services and network devices. |
 | **Productivity & Tools** | `it-tools` | IT-Tools Swiss Knife | 128M | `80/tcp` (Web `:80/`) | 80+ offline developer & network engineer tools (CIDR calculator, JWT/Bcrypt/Hash, JSON/YAML/TOML, Docker Run-to-Compose). |
+| **Productivity & Tools** | `itsm-ng` | ITSM-NG | 1024M | `80/tcp` (Web `:80/`) | Open-source IT asset management and ticketing service desk pre-wired with MariaDB and PHP 8.3 FPM. |
 | **Productivity & Tools** | `librespeed` | LibreSpeed Speedtest | 128M | `80/tcp` (Web `:80/`) | Zero-telemetry HTML5 speedtest server (Download, Upload, Ping, Jitter) ideal for testing LAN/Wi-Fi/VPN throughput. |
+| **Productivity & Tools** | `limesurvey` | LimeSurvey | 512M | `80/tcp` (Web `:80/index.php/installer`) | Self-hosted statistical survey and online form builder backed by MariaDB 11.4 and PHP 8.3 FPM. |
+| **Productivity & Tools** | `linkstack` | LinkStack | 256M | `80/tcp` (Web `:80/`) | Open-source self-hosted Linktree alternative and personal bio link hub running on Nginx + PHP 8.3 + SQLite. |
 | **Productivity & Tools** | `miniflux` | Miniflux RSS + PostgreSQL | 512M | `8080/tcp` (Web `:8080/`) | Minimalist, blazing-fast Go RSS reader backed by embedded PostgreSQL 15 with Fever & Google Reader mobile APIs. |
 | **Productivity & Tools** | `privatebin` | PrivateBin | 256M | `80/tcp` (Web `:80/`) | Zero-knowledge encrypted pastebin (AES-256 client-side) for safely sharing passwords, configs, and logs. |
 | **Productivity & Tools** | `radicale` | Radicale 3 (CalDAV/CardDAV) | 256M | `5232/tcp` (Web `:5232/`) | Private self-hosted CalDAV & CardDAV calendar/contacts server for iOS, Android, macOS, and Thunderbird. |
 | **Productivity & Tools** | `roundcube` | Roundcube Webmail | 256M | `80/tcp` (Web `:80/`) | Modern browser IMAP/SMTP webmail client (PHP 8.3 + SQLite) with MIME viewer, contacts, and Sieve filters. |
 | **Productivity & Tools** | `rss-bridge` | RSS-Bridge Generator | 128M | `80/tcp` (Web `:80/`) | Generates clean RSS/Atom feeds for 400+ websites that do not provide native feeds (pairs with FreshRSS/Miniflux). |
 | **Productivity & Tools** | `wallos` | Wallos Subscription Tracker | 256M | `80/tcp` (Web `:80/`) | Personal & household recurring subscription and expense tracker (PHP 8.3 + SQLite) with renewal alerts. |
+| **Productivity & Tools** | `webtrees` | Webtrees Genealogy | 512M | `80/tcp` (Web `:80/`) | Collaborative web-based GEDCOM genealogy and family history application running on PHP 8.3 + MariaDB 11.4. |
 | **Productivity & Tools** | `wordpress` | WordPress CMS + MariaDB | 512M | `80/tcp` (Web `:80/`) | Full WordPress self-hosted blog & portal running Nginx + PHP 8.3 FPM + dedicated embedded MariaDB 11.4 database. |
 | **Files & Media** | `aria2` | Aria2 + AriaNg Web UI | 256M | `80/tcp`, `6800/tcp` (Web `:80/`) | Multi-protocol HTTP/HTTPS/FTP/BitTorrent download manager paired with the modern AriaNg HTML5 Web UI. |
 | **Files & Media** | `borgbackup` | BorgBackup SSH Repository | 256M | `22/tcp` | Deduplicating, compressed, authenticated backup target using BorgBackup 1.4 over OpenSSH (/srv/borg). |
+| **Files & Media** | `fladder` | Fladder (Jellyfin Web) | 128M | `80/tcp` (Web `:80/`) | Modern Flutter-built web client SPA for Jellyfin and Emby media servers served over Nginx. |
 | **Files & Media** | `minidlna` | MiniDLNA UPnP Media | 256M | `8200/tcp`, `1900/udp` (Web `:8200/`) | Lightweight DLNA/UPnP media streaming server for Smart TVs, PS5, and media players with status UI (:8200). |
+| **Files & Media** | `nextcloud` | Nextcloud | 1024M | `80/tcp` (Web `:80/`) | Complete self-hosted file sync, drive, calendar and contacts platform pre-configured with MariaDB, Redis, and PHP 8.3. |
 | **Files & Media** | `openlist` | OpenList File Portal | 256M | `5244/tcp` (Web `:5244/`) | Unified web file manager & WebDAV portal (AList community fork) bridging local storage, SMB, SFTP, S3, and cloud drives. |
 | **Files & Media** | `owntone` | OwnTone DAAP/AirPlay | 256M | `3689/tcp` (Web `:3689/`) | Multi-room audio & podcast server supporting AirPlay, Chromecast, Apple Remote, MPD, and Web UI (:3689). |
 | **Files & Media** | `rclone` | Rclone Sync + Web UI | 256M | `5572/tcp` (Web `:5572/`) | Multi-cloud sync and backup engine (70+ providers: S3, B2, Google Drive, OneDrive) with React Web UI. |
@@ -125,8 +134,10 @@ Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** 
 | **Monitoring & Alerts** | `apcupsd` | apcupsd APC UPS Daemon | 128M | `3551/tcp` | APC Back-UPS / Smart-UPS network daemon exposing NIS telemetry on TCP 3551 for LAN clients and dashboards. |
 | **Monitoring & Alerts** | `asterisk` | Asterisk 20 IP-PBX VoIP | 256M | `5060/udp`, `5060/tcp` | Full Asterisk 20 SIP/PJSIP IP-PBX telephony server with RTP media engine for homelab & corporate VoIP. |
 | **Monitoring & Alerts** | `mumble` | uMurmur (Mumble VoIP) | 128M | `64738/tcp`, `64738/udp` | Low-latency encrypted Mumble voice chat server with auto-generated TLS certificate on port 64738. |
+| **Monitoring & Alerts** | `nagios` | Nagios Core 4.5 | 512M | `80/tcp` (Web `:80/nagios/`) | Classic enterprise infrastructure and host/service monitor (native mips64 Nagios Core 4.5.15 + Nagios Plugins + Lighttpd CGI). |
 | **Monitoring & Alerts** | `netdata` | Netdata Real-Time Monitor | 512M | `19999/tcp` (Web `:19999/`) | Per-second interactive telemetry and real-time performance dashboard accessible on port 19999. |
 | **Monitoring & Alerts** | `nut-ups` | NUT UPS Monitor Server | 128M | `3493/tcp` | Network UPS Tools server (preconfigured with dummy-ups simulator; switch driver to usbhid-ups for USB UPS hardware). |
+| **Monitoring & Alerts** | `pialert` | Pi.Alert LAN Scanner | 512M | `80/tcp` (Web `:80/pialert/`) | LAN ARP/ICMP device presence monitor and unknown host alert dashboard with arp-scan, fping, nmap, and Python 3. |
 | **Monitoring & Alerts** | `prometheus-exporter` | Prometheus Node Exporter | 128M | `9100/tcp` (Web `:9100/metrics`) | Native OpenWrt Lua/uhttpd Prometheus metrics exporter (sys, hwmon, netstat) ready for Grafana scraping on :9100. |
 | **Monitoring & Alerts** | `telegraf` | Telegraf Metrics Agent | 256M | `9273/tcp` (Web `:9273/metrics`) | Plugin-driven telemetry collector exposing CPU/RAM/Disk/Net stats on Prometheus /metrics (:9273) or InfluxDB. |
 | **Monitoring & Alerts** | `vnstat` | vnStat 2 Bandwidth Monitor | 128M | - | Persistent SQLite hourly/daily/monthly network traffic & bandwidth logger with CLI and JSON export. |
@@ -142,13 +153,15 @@ Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** 
 | **Databases** | `postgresql` | PostgreSQL 15 | 1024M | `5432/tcp` | Full PostgreSQL 15 relational database server initialized on /srv/pgsql with LAN access ready. |
 | **Databases** | `redis` | Redis 6 | 512M | `6379/tcp` | Fast in-memory key-value store, cache, and pub/sub broker configured with persistence enabled. |
 | **Automation & Scheduling** | `domoticz` | Domoticz Home Automation | 512M | `8080/tcp` (Web `:8080/`) | Lightweight C++ smart-home automation hub with MQTT, Lua/dzVents/Python rules, and full Web UI on port 8080. |
+| **Automation & Scheduling** | `espconnect` | ESPConnect | 128M | `80/tcp`, `443/tcp` (Web `:80/`) | Zero-install browser toolkit for ESP32 flash backup, LittleFS/NVS editing, and partition inspection via WebSerial. |
 | **Automation & Scheduling** | `go2rtc` | go2rtc Camera Gateway | 256M | `1984/tcp`, `8554/tcp`, `8555/tcp`, `8555/udp` (Web `:1984/`) | Ultra-low-latency IP camera streaming gateway (RTSP, WebRTC, MSE, HLS, HomeKit, ONVIF) with zero transcode overhead. |
 | **Automation & Scheduling** | `mosquitto` | Eclipse Mosquitto MQTT | 256M | `1883/tcp`, `9001/tcp` | Lightweight MQTT v5/v3.1.1 broker for Home Assistant, ESP32, Tasmota, Zigbee, and IoT sensors. |
 | **Automation & Scheduling** | `python3-box` | Python 3.11 Automation Box | 512M | `22/tcp` | Isolated Python 3.11 + pip + OpenSSH + curl environment for homelab bots, webhooks, and cron jobs. |
 | **Automation & Scheduling** | `tasmoadmin` | TasmoAdmin IoT Console | 256M | `80/tcp` (Web `:80/`) | Centralized Web dashboard to discover, control, back up, and OTA-update all Tasmota ESP8266/ESP32 smart devices. |
 | **Web & Dev** | `git-server` | Git Server (SSH + HTTP) | 256M | `22/tcp` | Lightweight self-hosted Git repository server over OpenSSH with /srv/git initialized and ready. |
+| **Web & Dev** | `matomo` | Matomo Analytics | 1024M | `80/tcp` (Web `:80/`) | GDPR-compliant privacy-first Google Analytics alternative powered by Nginx, PHP 8.3 FPM, and MariaDB 11.4. |
 | **Web & Dev** | `nginx-php8` | Nginx + PHP 8.3 (LEMP) | 512M | `80/tcp`, `443/tcp` (Web `:80/`) | High-performance Nginx SSL web server with PHP 8.3 FPM, SQLite/PDO, cURL, mbstring, and OPcache. |
-
+| **Web & Dev** | `typecho` | Typecho Blog | 256M | `80/tcp` (Web `:80/`) | Ultra-lightweight Markdown PHP 8.3 blogging engine pre-installed with SQLite3 and Nginx. |
 ---
 
 ## Contributing New Recipes

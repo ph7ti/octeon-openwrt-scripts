@@ -1,9 +1,199 @@
 {
   "schema_version": 1,
-  "catalog_version": "3.0.0",
-  "repo": "ph7ti/port_openwrt_to_pa200",
-  "updated_at": "2026-12-09",
+  "catalog_version": "3.1.0",
+  "repo": "ph7ti/octeon-openwrt-scripts",
+  "updated_at": "2026-12-10",
   "apps": [
+    {
+      "id": "acme-ca",
+      "name": "acme.sh Auto TLS Client",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "acme-ca",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Automated Let's Encrypt / ZeroSSL ACME client with 100+ DNS-01 provider plugins and cron renewal."
+    },
+    {
+      "id": "clamav",
+      "name": "ClamAV Antivirus Engine",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "clamav",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "3310/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Open-source antivirus daemon (clamd :3310) and freshclam signature updater for scanning NAS files and mail relays."
+    },
+    {
+      "id": "fail2ban",
+      "name": "Fail2Ban Intrusion Guard",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "fail2ban",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Log-monitoring brute-force protection daemon (fail2ban-server + fail2ban-client) guarding SSH, Nginx, and services."
+    },
+    {
+      "id": "freeradius",
+      "name": "FreeRADIUS 3 Server",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "radius",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "1812/udp",
+        "1813/udp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Enterprise 802.1X Wi-Fi (WPA2/WPA3-Enterprise) and VPN RADIUS AAA authentication server."
+    },
+    {
+      "id": "openldap",
+      "name": "OpenLDAP Directory Server",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "openldap",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "389/tcp",
+        "636/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Centralized LDAP/LDAPS enterprise identity directory pre-seeded with dc=pa200,dc=local and TLS certs."
+    },
+    {
+      "id": "domoticz",
+      "name": "Domoticz Home Automation",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "domoticz",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/",
+      "description": "Lightweight C++ smart-home automation hub with MQTT, Lua/dzVents/Python rules, and full Web UI on port 8080."
+    },
+    {
+      "id": "mosquitto",
+      "name": "Eclipse Mosquitto MQTT",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "mqtt",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "1883/tcp",
+        "9001/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Lightweight MQTT v5/v3.1.1 broker for Home Assistant, ESP32, Tasmota, Zigbee, and IoT sensors."
+    },
+    {
+      "id": "espconnect",
+      "name": "ESPConnect",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "espconnect",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp",
+        "443/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Zero-install browser toolkit for ESP32 flash backup, LittleFS/NVS editing, and partition inspection via WebSerial."
+    },
+    {
+      "id": "go2rtc",
+      "name": "go2rtc Camera Gateway",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "go2rtc",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "1984/tcp",
+        "8554/tcp",
+        "8555/tcp",
+        "8555/udp"
+      ],
+      "web_proto": "http",
+      "web_port": 1984,
+      "web_path": "/",
+      "description": "Ultra-low-latency IP camera streaming gateway (RTSP, WebRTC, MSE, HLS, HomeKit, ONVIF) with zero transcode overhead."
+    },
+    {
+      "id": "python3-box",
+      "name": "Python 3.11 Automation Box",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "py3-bot",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "22/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Isolated Python 3.11 + pip + OpenSSH + curl environment for homelab bots, webhooks, and cron jobs."
+    },
+    {
+      "id": "tasmoadmin",
+      "name": "TasmoAdmin IoT Console",
+      "category": "Automation & Scheduling",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "tasmoadmin",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Centralized Web dashboard to discover, control, back up, and OTA-update all Tasmota ESP8266/ESP32 smart devices."
+    },
     {
       "id": "adguardhome",
       "name": "AdGuard Home",
@@ -25,6 +215,132 @@
       "description": "Network-wide DNS ad & tracker blocker with DoH/DoT, parental controls, and real-time query log Web UI."
     },
     {
+      "id": "bind9",
+      "name": "ISC BIND 9 DNS",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "bind9",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp",
+        "953/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Classic ISC BIND 9 authoritative & recursive DNS server with rndc management and DNSSEC validation."
+    },
+    {
+      "id": "knot-dns",
+      "name": "Knot DNS Authoritative",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "knot",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "High-performance CZ.NIC authoritative DNS server with automatic DNSSEC signing and zone control via knotc."
+    },
+    {
+      "id": "nextdns",
+      "name": "NextDNS Encrypted CLI",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nextdns",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Official NextDNS DNS-over-HTTPS proxy with per-MAC/subnet profile routing and LAN client telemetry."
+    },
+    {
+      "id": "powerdns",
+      "name": "PowerDNS Authoritative",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "powerdns",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp",
+        "8081/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8081,
+      "web_path": "/",
+      "description": "Enterprise authoritative DNS server backed by SQLite3 with built-in HTTP stats dashboard and REST API."
+    },
+    {
+      "id": "pdns-recursor",
+      "name": "PowerDNS Recursor",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "pdns-rec",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp",
+        "8082/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8082,
+      "web_path": "/",
+      "description": "Carrier-grade recursive DNS resolver with built-in HTTP webserver/metrics dashboard on port 8082."
+    },
+    {
+      "id": "smartdns",
+      "name": "SmartDNS Dual-Stack",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "smartdns",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Multi-upstream DNS forwarder querying Cloudflare, Google, and Quad9 concurrently and returning the lowest-RTT IP."
+    },
+    {
+      "id": "tor-snowflake",
+      "name": "Tor Snowflake Proxy",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "snowflake",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Standalone WebRTC Tor anti-censorship volunteer bridge helping filtered users reach the Tor network."
+    },
+    {
       "id": "unbound-dnscrypt",
       "name": "Unbound + DNSCrypt-Proxy2",
       "category": "DNS & Privacy",
@@ -43,108 +359,21 @@
       "description": "Dedicated recursive validating DNSSEC resolver backed by encrypted DNSCrypt / DoH upstreams."
     },
     {
-      "id": "squid-proxy",
-      "name": "Squid Caching Proxy",
-      "category": "Proxy",
+      "id": "adminer",
+      "name": "Adminer DB Web Manager",
+      "category": "Databases",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "squid",
-      "default_ram": "512M",
+      "default_name": "adminer",
+      "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [
-        "3128/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Enterprise HTTP/HTTPS caching and ACL filtering forward proxy pre-configured for LAN subnets."
-    },
-    {
-      "id": "tor-privoxy",
-      "name": "Tor + Privoxy Gateway",
-      "category": "Proxy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "tor-gw",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "8118/tcp",
-        "9050/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Isolated Tor anonymity router exposing LAN SOCKS5 (:9050) and HTTP proxy via Privoxy (:8118)."
-    },
-    {
-      "id": "nginx-php8",
-      "name": "Nginx + PHP 8.3 (LEMP)",
-      "category": "Web & Dev",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "web-lemp",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp",
-        "443/tcp"
+        "80/tcp"
       ],
       "web_proto": "http",
       "web_port": 80,
       "web_path": "/",
-      "description": "High-performance Nginx SSL web server with PHP 8.3 FPM, SQLite/PDO, cURL, mbstring, and OPcache."
-    },
-    {
-      "id": "git-server",
-      "name": "Git Server (SSH + HTTP)",
-      "category": "Web & Dev",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "git-srv",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "22/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Lightweight self-hosted Git repository server over OpenSSH with /srv/git initialized and ready."
-    },
-    {
-      "id": "python3-box",
-      "name": "Python 3.11 Automation Box",
-      "category": "Automation & Scheduling",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "py3-bot",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "22/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Isolated Python 3.11 + pip + OpenSSH + curl environment for homelab bots, webhooks, and cron jobs."
-    },
-    {
-      "id": "postgresql",
-      "name": "PostgreSQL 15",
-      "category": "Databases",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "postgres",
-      "default_ram": "1024M",
-      "default_cpus": "0-1",
-      "ports": [
-        "5432/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Full PostgreSQL 15 relational database server initialized on /srv/pgsql with LAN access ready."
+      "description": "Single-file PHP 8.3 Web UI to administer remote MariaDB/MySQL, PostgreSQL, and SQLite databases."
     },
     {
       "id": "mariadb",
@@ -164,6 +393,58 @@
       "description": "Production MariaDB 11.4 LTS MySQL-compatible database server initialized on /srv/mysql."
     },
     {
+      "id": "memcached",
+      "name": "Memcached In-Memory Cache",
+      "category": "Databases",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "memcached",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "11211/tcp",
+        "11211/udp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "High-speed distributed memory object cache accelerating PHP, Python, WordPress, and web apps on port 11211."
+    },
+    {
+      "id": "phpmyadmin",
+      "name": "phpMyAdmin Web UI",
+      "category": "Databases",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "phpmyadmin",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Official full-featured MariaDB & MySQL administration Web UI supporting remote database hosts out-of-the-box."
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL 15",
+      "category": "Databases",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "postgres",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5432/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Full PostgreSQL 15 relational database server initialized on /srv/pgsql with LAN access ready."
+    },
+    {
       "id": "redis",
       "name": "Redis 6",
       "category": "Databases",
@@ -181,39 +462,177 @@
       "description": "Fast in-memory key-value store, cache, and pub/sub broker configured with persistence enabled."
     },
     {
-      "id": "mosquitto",
-      "name": "Eclipse Mosquitto MQTT",
-      "category": "Automation & Scheduling",
+      "id": "aria2",
+      "name": "Aria2 + AriaNg Web UI",
+      "category": "Files & Media",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "mqtt",
+      "default_name": "aria2",
       "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
-        "1883/tcp",
-        "9001/tcp"
+        "80/tcp",
+        "6800/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Multi-protocol HTTP/HTTPS/FTP/BitTorrent download manager paired with the modern AriaNg HTML5 Web UI."
+    },
+    {
+      "id": "borgbackup",
+      "name": "BorgBackup SSH Repository",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "borg",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "22/tcp"
       ],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Lightweight MQTT v5/v3.1.1 broker for Home Assistant, ESP32, Tasmota, Zigbee, and IoT sensors."
+      "description": "Deduplicating, compressed, authenticated backup target using BorgBackup 1.4 over OpenSSH (/srv/borg)."
     },
     {
-      "id": "netdata",
-      "name": "Netdata Real-Time Monitor",
-      "category": "Monitoring & Alerts",
+      "id": "fladder",
+      "name": "Fladder (Jellyfin Web)",
+      "category": "Files & Media",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "netdata",
-      "default_ram": "512M",
+      "default_name": "fladder",
+      "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [
-        "19999/tcp"
+        "80/tcp"
       ],
       "web_proto": "http",
-      "web_port": 19999,
+      "web_port": 80,
       "web_path": "/",
-      "description": "Per-second interactive telemetry and real-time performance dashboard accessible on port 19999."
+      "description": "Modern Flutter-built web client SPA for Jellyfin and Emby media servers served over Nginx."
+    },
+    {
+      "id": "minidlna",
+      "name": "MiniDLNA UPnP Media",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "minidlna",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8200/tcp",
+        "1900/udp"
+      ],
+      "web_proto": "http",
+      "web_port": 8200,
+      "web_path": "/",
+      "description": "Lightweight DLNA/UPnP media streaming server for Smart TVs, PS5, and media players with status UI (:8200)."
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nextcloud",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Complete self-hosted file sync, drive, calendar and contacts platform pre-configured with MariaDB, Redis, and PHP 8.3."
+    },
+    {
+      "id": "openlist",
+      "name": "OpenList File Portal",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "openlist",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5244/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5244,
+      "web_path": "/",
+      "description": "Unified web file manager & WebDAV portal (AList community fork) bridging local storage, SMB, SFTP, S3, and cloud drives."
+    },
+    {
+      "id": "owntone",
+      "name": "OwnTone DAAP/AirPlay",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "owntone",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "3689/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 3689,
+      "web_path": "/",
+      "description": "Multi-room audio & podcast server supporting AirPlay, Chromecast, Apple Remote, MPD, and Web UI (:3689)."
+    },
+    {
+      "id": "rclone",
+      "name": "Rclone Sync + Web UI",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "rclone",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5572/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5572,
+      "web_path": "/",
+      "description": "Multi-cloud sync and backup engine (70+ providers: S3, B2, Google Drive, OneDrive) with React Web UI."
+    },
+    {
+      "id": "restic-rest-server",
+      "name": "Restic REST Backup Server",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "restic",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8000/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8000,
+      "web_path": "/metrics",
+      "description": "Fast append-only HTTP REST backend for Restic encrypted backups with Prometheus metrics on port 8000."
+    },
+    {
+      "id": "samba4",
+      "name": "Samba 4 SMB/CIFS NAS",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "samba4",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "445/tcp",
+        "139/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Windows/macOS/Linux SMB3 file sharing server exposing /srv/share over the LAN."
     },
     {
       "id": "syncthing",
@@ -254,63 +673,217 @@
       "description": "Lightweight headless BitTorrent daemon with responsive Web UI on port 9091."
     },
     {
-      "id": "tailscale",
-      "name": "Tailscale Mesh Node",
-      "category": "VPN & Network",
+      "id": "tvheadend",
+      "name": "Tvheadend IPTV & DVR",
+      "category": "Files & Media",
       "distro": "openwrt",
       "arch": "mips64",
-      "needs_tun": true,
-      "default_name": "tailscale",
-      "default_ram": "256M",
+      "default_name": "tvheadend",
+      "default_ram": "512M",
       "default_cpus": "0-1",
       "ports": [
-        "41641/udp"
+        "9981/tcp",
+        "9982/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9981,
+      "web_path": "/",
+      "description": "IPTV, SAT>IP, and DVB-T/C/S TV streaming server and PVR recorder with Web UI (:9981) and HTSP (:9982)."
+    },
+    {
+      "id": "apcupsd",
+      "name": "apcupsd APC UPS Daemon",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "apcupsd",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "3551/tcp"
       ],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Isolated WireGuard-based Tailscale subnet router / exit node — run 'tailscale up' in Console."
+      "description": "APC Back-UPS / Smart-UPS network daemon exposing NIS telemetry on TCP 3551 for LAN clients and dashboards."
     },
     {
-      "id": "cloudflared",
-      "name": "Cloudflare Tunnel",
-      "category": "VPN & Network",
+      "id": "asterisk",
+      "name": "Asterisk 20 IP-PBX VoIP",
+      "category": "Monitoring & Alerts",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "cloudflared",
+      "default_name": "asterisk",
       "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5060/udp",
+        "5060/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Full Asterisk 20 SIP/PJSIP IP-PBX telephony server with RTP media engine for homelab & corporate VoIP."
+    },
+    {
+      "id": "nagios",
+      "name": "Nagios Core 4.5",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nagios",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/nagios/",
+      "description": "Classic enterprise infrastructure and host/service monitor (native mips64 Nagios Core 4.5.15 + Nagios Plugins + Lighttpd CGI)."
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata Real-Time Monitor",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "netdata",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "19999/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 19999,
+      "web_path": "/",
+      "description": "Per-second interactive telemetry and real-time performance dashboard accessible on port 19999."
+    },
+    {
+      "id": "nut-ups",
+      "name": "NUT UPS Monitor Server",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nut-ups",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "3493/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Network UPS Tools server (preconfigured with dummy-ups simulator; switch driver to usbhid-ups for USB UPS hardware)."
+    },
+    {
+      "id": "pialert",
+      "name": "Pi.Alert LAN Scanner",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "pialert",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/pialert/",
+      "description": "LAN ARP/ICMP device presence monitor and unknown host alert dashboard with arp-scan, fping, nmap, and Python 3."
+    },
+    {
+      "id": "prometheus-exporter",
+      "name": "Prometheus Node Exporter",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "prom-exp",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9100/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9100,
+      "web_path": "/metrics",
+      "description": "Native OpenWrt Lua/uhttpd Prometheus metrics exporter (sys, hwmon, netstat) ready for Grafana scraping on :9100."
+    },
+    {
+      "id": "telegraf",
+      "name": "Telegraf Metrics Agent",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "telegraf",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9273/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9273,
+      "web_path": "/metrics",
+      "description": "Plugin-driven telemetry collector exposing CPU/RAM/Disk/Net stats on Prometheus /metrics (:9273) or InfluxDB."
+    },
+    {
+      "id": "mumble",
+      "name": "uMurmur (Mumble VoIP)",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "mumble",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "64738/tcp",
+        "64738/udp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Low-latency encrypted Mumble voice chat server with auto-generated TLS certificate on port 64738."
+    },
+    {
+      "id": "vnstat",
+      "name": "vnStat 2 Bandwidth Monitor",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "vnstat",
+      "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Zero-Trust Cloudflare Tunnel daemon to securely publish internal LAN services without opening WAN ports."
+      "description": "Persistent SQLite hourly/daily/monthly network traffic & bandwidth logger with CLI and JSON export."
     },
     {
-      "id": "freeradius",
-      "name": "FreeRADIUS 3 Server",
-      "category": "Auth & Security",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "radius",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "1812/udp",
-        "1813/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Enterprise 802.1X Wi-Fi (WPA2/WPA3-Enterprise) and VPN RADIUS AAA authentication server."
-    },
-    {
-      "id": "homer",
-      "name": "Homer Dashboard",
+      "id": "baikal",
+      "name": "Baikal CalDAV/CardDAV",
       "category": "Productivity & Tools",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "homer",
+      "default_name": "baikal",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/admin/",
+      "description": "Lightweight SabreDAV CalDAV & CardDAV server (PHP 8.3 + SQLite) with web admin console for Apple/Android sync."
+    },
+    {
+      "id": "cinny",
+      "name": "Cinny (Matrix Web)",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "cinny",
       "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [
@@ -319,7 +892,7 @@
       "web_proto": "http",
       "web_port": 80,
       "web_path": "/",
-      "description": "Ultra-lightweight YAML homelab startpage and dashboard to organize all PA-200 services and network devices."
+      "description": "Minimalist, fast and sleek Matrix web client SPA served directly via Nginx (connects to any Matrix homeserver)."
     },
     {
       "id": "cyberchef",
@@ -356,13 +929,13 @@
       "description": "Zero-database flat-file technical wiki (PHP 8.3) ideal for network documentation, topologies, and runbooks."
     },
     {
-      "id": "privatebin",
-      "name": "PrivateBin",
+      "id": "dolibarr",
+      "name": "Dolibarr ERP & CRM",
       "category": "Productivity & Tools",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "privatebin",
-      "default_ram": "256M",
+      "default_name": "dolibarr",
+      "default_ram": "512M",
       "default_cpus": "0-1",
       "ports": [
         "80/tcp"
@@ -370,61 +943,7 @@
       "web_proto": "http",
       "web_port": 80,
       "web_path": "/",
-      "description": "Zero-knowledge encrypted pastebin (AES-256 client-side) for safely sharing passwords, configs, and logs."
-    },
-    {
-      "id": "netbird",
-      "name": "NetBird Zero-Trust VPN",
-      "category": "VPN & Network",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "needs_tun": true,
-      "default_name": "netbird",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "51820/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Open-source WireGuard Zero-Trust mesh VPN peer — run 'netbird up --setup-key <KEY>' in Console."
-    },
-    {
-      "id": "powerdns",
-      "name": "PowerDNS Authoritative",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "powerdns",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp",
-        "8081/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 8081,
-      "web_path": "/",
-      "description": "Enterprise authoritative DNS server backed by SQLite3 with built-in HTTP stats dashboard and REST API."
-    },
-    {
-      "id": "radicale",
-      "name": "Radicale 3 (CalDAV/CardDAV)",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "radicale",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "5232/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 5232,
-      "web_path": "/",
-      "description": "Private self-hosted CalDAV & CardDAV calendar/contacts server for iOS, Android, macOS, and Thunderbird."
+      "description": "Complete open-source business ERP & CRM (invoicing, inventory, tickets, HR, accounting) with embedded MariaDB 11.4."
     },
     {
       "id": "freshrss",
@@ -444,6 +963,244 @@
       "description": "Fast self-hosted RSS/Atom news aggregator (PHP 8.3 + SQLite) with mobile app API support."
     },
     {
+      "id": "glpi",
+      "name": "GLPI 12 (ITSM & Assets)",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "glpi",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Enterprise IT Service Management (ITSM), ITIL helpdesk, and hardware/software CMDB asset inventory (Nginx + PHP 8.3 + MariaDB)."
+    },
+    {
+      "id": "grav",
+      "name": "Grav Flat-File CMS",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "grav",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Fast Markdown flat-file website & knowledge CMS bundled with the Grav Admin Dashboard plugin."
+    },
+    {
+      "id": "grocy",
+      "name": "Grocy Household ERP",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "grocy",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Self-hosted pantry, inventory, chore, equipment manual, and barcode/shopping-list ERP (PHP 8.3 + SQLite)."
+    },
+    {
+      "id": "homer",
+      "name": "Homer Dashboard",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "homer",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Ultra-lightweight YAML homelab startpage and dashboard to organize all PA-200 services and network devices."
+    },
+    {
+      "id": "it-tools",
+      "name": "IT-Tools Swiss Knife",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "it-tools",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "80+ offline developer & network engineer tools (CIDR calculator, JWT/Bcrypt/Hash, JSON/YAML/TOML, Docker Run-to-Compose)."
+    },
+    {
+      "id": "itsm-ng",
+      "name": "ITSM-NG",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "itsm-ng",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Open-source IT asset management and ticketing service desk pre-wired with MariaDB and PHP 8.3 FPM."
+    },
+    {
+      "id": "librespeed",
+      "name": "LibreSpeed Speedtest",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "librespeed",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Zero-telemetry HTML5 speedtest server (Download, Upload, Ping, Jitter) ideal for testing LAN/Wi-Fi/VPN throughput."
+    },
+    {
+      "id": "limesurvey",
+      "name": "LimeSurvey",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "limesurvey",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/index.php/installer",
+      "description": "Self-hosted statistical survey and online form builder backed by MariaDB 11.4 and PHP 8.3 FPM."
+    },
+    {
+      "id": "linkstack",
+      "name": "LinkStack",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "linkstack",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Open-source self-hosted Linktree alternative and personal bio link hub running on Nginx + PHP 8.3 + SQLite."
+    },
+    {
+      "id": "miniflux",
+      "name": "Miniflux RSS + PostgreSQL",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "miniflux",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/",
+      "description": "Minimalist, blazing-fast Go RSS reader backed by embedded PostgreSQL 15 with Fever & Google Reader mobile APIs."
+    },
+    {
+      "id": "privatebin",
+      "name": "PrivateBin",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "privatebin",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Zero-knowledge encrypted pastebin (AES-256 client-side) for safely sharing passwords, configs, and logs."
+    },
+    {
+      "id": "radicale",
+      "name": "Radicale 3 (CalDAV/CardDAV)",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "radicale",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5232/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5232,
+      "web_path": "/",
+      "description": "Private self-hosted CalDAV & CardDAV calendar/contacts server for iOS, Android, macOS, and Thunderbird."
+    },
+    {
+      "id": "roundcube",
+      "name": "Roundcube Webmail",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "roundcube",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Modern browser IMAP/SMTP webmail client (PHP 8.3 + SQLite) with MIME viewer, contacts, and Sieve filters."
+    },
+    {
+      "id": "rss-bridge",
+      "name": "RSS-Bridge Generator",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "rss-bridge",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Generates clean RSS/Atom feeds for 400+ websites that do not provide native feeds (pairs with FreshRSS/Miniflux)."
+    },
+    {
       "id": "wallos",
       "name": "Wallos Subscription Tracker",
       "category": "Productivity & Tools",
@@ -461,86 +1218,271 @@
       "description": "Personal & household recurring subscription and expense tracker (PHP 8.3 + SQLite) with renewal alerts."
     },
     {
-      "id": "go2rtc",
-      "name": "go2rtc Camera Gateway",
-      "category": "Automation & Scheduling",
+      "id": "webtrees",
+      "name": "Webtrees Genealogy",
+      "category": "Productivity & Tools",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "go2rtc",
-      "default_ram": "256M",
+      "default_name": "webtrees",
+      "default_ram": "512M",
       "default_cpus": "0-1",
       "ports": [
-        "1984/tcp",
-        "8554/tcp",
-        "8555/tcp",
-        "8555/udp"
+        "80/tcp"
       ],
       "web_proto": "http",
-      "web_port": 1984,
+      "web_port": 80,
       "web_path": "/",
-      "description": "Ultra-low-latency IP camera streaming gateway (RTSP, WebRTC, MSE, HLS, HomeKit, ONVIF) with zero transcode overhead."
+      "description": "Collaborative web-based GEDCOM genealogy and family history application running on PHP 8.3 + MariaDB 11.4."
     },
     {
-      "id": "openlist",
-      "name": "OpenList File Portal",
-      "category": "Files & Media",
+      "id": "wordpress",
+      "name": "WordPress CMS + MariaDB",
+      "category": "Productivity & Tools",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "openlist",
-      "default_ram": "256M",
+      "default_name": "wordpress",
+      "default_ram": "512M",
       "default_cpus": "0-1",
       "ports": [
-        "5244/tcp"
+        "80/tcp"
       ],
       "web_proto": "http",
-      "web_port": 5244,
+      "web_port": 80,
       "web_path": "/",
-      "description": "Unified web file manager & WebDAV portal (AList community fork) bridging local storage, SMB, SFTP, S3, and cloud drives."
+      "description": "Full WordPress self-hosted blog & portal running Nginx + PHP 8.3 FPM + dedicated embedded MariaDB 11.4 database."
     },
     {
-      "id": "rclone",
-      "name": "Rclone Sync + Web UI",
-      "category": "Files & Media",
+      "id": "haproxy",
+      "name": "HAProxy 3.0 Load Balancer",
+      "category": "Proxy",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "rclone",
+      "default_name": "haproxy",
       "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
-        "5572/tcp"
+        "80/tcp",
+        "8404/tcp"
       ],
       "web_proto": "http",
-      "web_port": 5572,
+      "web_port": 8404,
       "web_path": "/",
-      "description": "Multi-cloud sync and backup engine (70+ providers: S3, B2, Google Drive, OneDrive) with React Web UI."
+      "description": "Production TCP/HTTP L4/L7 reverse proxy, TLS terminator, and load balancer with live HAProxy 3.0 Stats UI (:8404)."
     },
     {
-      "id": "zerotier-one",
-      "name": "ZeroTier One SD-WAN",
-      "category": "VPN & Network",
+      "id": "hev-socks5-server",
+      "name": "hev-socks5-server",
+      "category": "Proxy",
       "distro": "openwrt",
       "arch": "mips64",
-      "needs_tun": true,
-      "default_name": "zerotier",
-      "default_ram": "256M",
+      "default_name": "socks5",
+      "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [
-        "9993/udp"
+        "1080/tcp",
+        "1080/udp"
       ],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "ZeroTier Layer-2 software-defined mesh VPN node with isolated /dev/net/tun virtual switch."
+      "description": "Ultra-lightweight epoll C SOCKS5 TCP/UDP proxy consuming under 5 MB RAM."
     },
     {
-      "id": "wireguard",
-      "name": "WireGuard Concentrator",
+      "id": "sing-box",
+      "name": "sing-box Universal Proxy",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "needs_tun": true,
+      "default_name": "sing-box",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "1080/tcp",
+        "9090/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Universal multiprotocol proxy core (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUN) with Clash API (:9090)."
+    },
+    {
+      "id": "squid-proxy",
+      "name": "Squid Caching Proxy",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "squid",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "3128/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Enterprise HTTP/HTTPS caching and ACL filtering forward proxy pre-configured for LAN subnets."
+    },
+    {
+      "id": "tinyproxy",
+      "name": "Tinyproxy HTTP/HTTPS",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "tinyproxy",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8888/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Minimal HTTP/HTTPS forward proxy daemon for RFC1918 homelab subnets on port 8888."
+    },
+    {
+      "id": "tor-privoxy",
+      "name": "Tor + Privoxy Gateway",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "tor-gw",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8118/tcp",
+        "9050/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Isolated Tor anonymity router exposing LAN SOCKS5 (:9050) and HTTP proxy via Privoxy (:8118)."
+    },
+    {
+      "id": "xray-core",
+      "name": "Xray-core Proxy Platform",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "xray",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "1080/tcp",
+        "1081/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Project X VLESS/XTLS/Reality multiprotocol proxy exposing mixed SOCKS5 (:1080) and HTTP (:1081) listeners."
+    },
+    {
+      "id": "chrony",
+      "name": "Chrony Stratum NTP Server",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "chrony",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "123/udp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Ultra-accurate LAN NTP time server and NTS client serving RFC1918 subnets over UDP 123."
+    },
+    {
+      "id": "cloudflared",
+      "name": "Cloudflare Tunnel",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "cloudflared",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Zero-Trust Cloudflare Tunnel daemon to securely publish internal LAN services without opening WAN ports."
+    },
+    {
+      "id": "ddns-client",
+      "name": "DDNS Client (OpenWrt)",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "ddns",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Native OpenWrt ddns-scripts Dynamic DNS updater supporting Cloudflare, DuckDNS, No-IP, Porkbun, GoDaddy, and RFC2136."
+    },
+    {
+      "id": "frp",
+      "name": "FRP Fast Reverse Proxy",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "frp",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "7000/tcp",
+        "7500/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 7500,
+      "web_path": "/",
+      "description": "High-performance NAT traversal and reverse tunnel server (frps :7000) with built-in Web Dashboard (:7500)."
+    },
+    {
+      "id": "kea-dhcp",
+      "name": "ISC Kea DHCP4 + REST API",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "kea-dhcp",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "67/udp",
+        "8000/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Modern ISC Kea DHCPv4 server and HTTP Control Agent API (safely bound to loopback until configured for LAN)."
+    },
+    {
+      "id": "keepalived",
+      "name": "Keepalived VRRP HA",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "keepalived",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "VRRP High-Availability virtual IP failover and health-checker for redundant gateways and proxies."
+    },
+    {
+      "id": "netbird",
+      "name": "NetBird Zero-Trust VPN",
       "category": "VPN & Network",
       "distro": "openwrt",
       "arch": "mips64",
       "needs_tun": true,
-      "default_name": "wireguard",
-      "default_ram": "128M",
+      "default_name": "netbird",
+      "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
         "51820/udp"
@@ -548,7 +1490,7 @@
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Isolated kernel-space WireGuard VPN server on wg0 with auto-generated keys, client1.conf, and ANSI QR code."
+      "description": "Open-source WireGuard Zero-Trust mesh VPN peer \u2014 run 'netbird up --setup-key <KEY>' in Console."
     },
     {
       "id": "ocserv",
@@ -591,465 +1533,66 @@
       "description": "Multi-protocol enterprise VPN server supporting SSL-VPN, OpenVPN, L2TP/IPsec, SSTP, and EtherIP bridges."
     },
     {
-      "id": "frp",
-      "name": "FRP Fast Reverse Proxy",
+      "id": "tailscale",
+      "name": "Tailscale Mesh Node",
       "category": "VPN & Network",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "frp",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "7000/tcp",
-        "7500/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 7500,
-      "web_path": "/",
-      "description": "High-performance NAT traversal and reverse tunnel server (frps :7000) with built-in Web Dashboard (:7500)."
-    },
-    {
-      "id": "kea-dhcp",
-      "name": "ISC Kea DHCP4 + REST API",
-      "category": "VPN & Network",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "kea-dhcp",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "67/udp",
-        "8000/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Modern ISC Kea DHCPv4 server and HTTP Control Agent API (safely bound to loopback until configured for LAN)."
-    },
-    {
-      "id": "chrony",
-      "name": "Chrony Stratum NTP Server",
-      "category": "VPN & Network",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "chrony",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "123/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Ultra-accurate LAN NTP time server and NTS client serving RFC1918 subnets over UDP 123."
-    },
-    {
-      "id": "keepalived",
-      "name": "Keepalived VRRP HA",
-      "category": "VPN & Network",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "keepalived",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "VRRP High-Availability virtual IP failover and health-checker for redundant gateways and proxies."
-    },
-    {
-      "id": "nextdns",
-      "name": "NextDNS Encrypted CLI",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "nextdns",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Official NextDNS DNS-over-HTTPS proxy with per-MAC/subnet profile routing and LAN client telemetry."
-    },
-    {
-      "id": "tor-snowflake",
-      "name": "Tor Snowflake Proxy",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "snowflake",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Standalone WebRTC Tor anti-censorship volunteer bridge helping filtered users reach the Tor network."
-    },
-    {
-      "id": "pdns-recursor",
-      "name": "PowerDNS Recursor",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "pdns-rec",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp",
-        "8082/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 8082,
-      "web_path": "/",
-      "description": "Carrier-grade recursive DNS resolver with built-in HTTP webserver/metrics dashboard on port 8082."
-    },
-    {
-      "id": "bind9",
-      "name": "ISC BIND 9 DNS",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "bind9",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp",
-        "953/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Classic ISC BIND 9 authoritative & recursive DNS server with rndc management and DNSSEC validation."
-    },
-    {
-      "id": "knot-dns",
-      "name": "Knot DNS Authoritative",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "knot",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "High-performance CZ.NIC authoritative DNS server with automatic DNSSEC signing and zone control via knotc."
-    },
-    {
-      "id": "smartdns",
-      "name": "SmartDNS Dual-Stack",
-      "category": "DNS & Privacy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "smartdns",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "53/udp",
-        "53/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Multi-upstream DNS forwarder querying Cloudflare, Google, and Quad9 concurrently and returning the lowest-RTT IP."
-    },
-    {
-      "id": "haproxy",
-      "name": "HAProxy 3.0 Load Balancer",
-      "category": "Proxy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "haproxy",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp",
-        "8404/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 8404,
-      "web_path": "/",
-      "description": "Production TCP/HTTP L4/L7 reverse proxy, TLS terminator, and load balancer with live HAProxy 3.0 Stats UI (:8404)."
-    },
-    {
-      "id": "hev-socks5-server",
-      "name": "hev-socks5-server",
-      "category": "Proxy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "socks5",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "1080/tcp",
-        "1080/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Ultra-lightweight epoll C SOCKS5 TCP/UDP proxy consuming under 5 MB RAM."
-    },
-    {
-      "id": "tinyproxy",
-      "name": "Tinyproxy HTTP/HTTPS",
-      "category": "Proxy",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "tinyproxy",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "8888/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Minimal HTTP/HTTPS forward proxy daemon for RFC1918 homelab subnets on port 8888."
-    },
-    {
-      "id": "sing-box",
-      "name": "sing-box Universal Proxy",
-      "category": "Proxy",
       "distro": "openwrt",
       "arch": "mips64",
       "needs_tun": true,
-      "default_name": "sing-box",
+      "default_name": "tailscale",
       "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
-        "1080/tcp",
-        "9090/tcp"
+        "41641/udp"
       ],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Universal multiprotocol proxy core (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUN) with Clash API (:9090)."
+      "description": "Isolated WireGuard-based Tailscale subnet router / exit node \u2014 run 'tailscale up' in Console."
     },
     {
-      "id": "xray-core",
-      "name": "Xray-core Proxy Platform",
-      "category": "Proxy",
+      "id": "wireguard",
+      "name": "WireGuard Concentrator",
+      "category": "VPN & Network",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "xray",
-      "default_ram": "256M",
+      "needs_tun": true,
+      "default_name": "wireguard",
+      "default_ram": "128M",
       "default_cpus": "0-1",
       "ports": [
-        "1080/tcp",
-        "1081/tcp"
+        "51820/udp"
       ],
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Project X VLESS/XTLS/Reality multiprotocol proxy exposing mixed SOCKS5 (:1080) and HTTP (:1081) listeners."
+      "description": "Isolated kernel-space WireGuard VPN server on wg0 with auto-generated keys, client1.conf, and ANSI QR code."
     },
     {
-      "id": "it-tools",
-      "name": "IT-Tools Swiss Knife",
-      "category": "Productivity & Tools",
+      "id": "zerotier-one",
+      "name": "ZeroTier One SD-WAN",
+      "category": "VPN & Network",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "it-tools",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "80+ offline developer & network engineer tools (CIDR calculator, JWT/Bcrypt/Hash, JSON/YAML/TOML, Docker Run-to-Compose)."
-    },
-    {
-      "id": "baikal",
-      "name": "Baikal CalDAV/CardDAV",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "baikal",
+      "needs_tun": true,
+      "default_name": "zerotier",
       "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
-        "80/tcp"
+        "9993/udp"
       ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/admin/",
-      "description": "Lightweight SabreDAV CalDAV & CardDAV server (PHP 8.3 + SQLite) with web admin console for Apple/Android sync."
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "ZeroTier Layer-2 software-defined mesh VPN node with isolated /dev/net/tun virtual switch."
     },
     {
-      "id": "roundcube",
-      "name": "Roundcube Webmail",
-      "category": "Productivity & Tools",
+      "id": "git-server",
+      "name": "Git Server (SSH + HTTP)",
+      "category": "Web & Dev",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "roundcube",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Modern browser IMAP/SMTP webmail client (PHP 8.3 + SQLite) with MIME viewer, contacts, and Sieve filters."
-    },
-    {
-      "id": "librespeed",
-      "name": "LibreSpeed Speedtest",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "librespeed",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Zero-telemetry HTML5 speedtest server (Download, Upload, Ping, Jitter) ideal for testing LAN/Wi-Fi/VPN throughput."
-    },
-    {
-      "id": "grav",
-      "name": "Grav Flat-File CMS",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "grav",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Fast Markdown flat-file website & knowledge CMS bundled with the Grav Admin Dashboard plugin."
-    },
-    {
-      "id": "grocy",
-      "name": "Grocy Household ERP",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "grocy",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Self-hosted pantry, inventory, chore, equipment manual, and barcode/shopping-list ERP (PHP 8.3 + SQLite)."
-    },
-    {
-      "id": "rss-bridge",
-      "name": "RSS-Bridge Generator",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "rss-bridge",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Generates clean RSS/Atom feeds for 400+ websites that do not provide native feeds (pairs with FreshRSS/Miniflux)."
-    },
-    {
-      "id": "miniflux",
-      "name": "Miniflux RSS + PostgreSQL",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "miniflux",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "8080/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 8080,
-      "web_path": "/",
-      "description": "Minimalist, blazing-fast Go RSS reader backed by embedded PostgreSQL 15 with Fever & Google Reader mobile APIs."
-    },
-    {
-      "id": "wordpress",
-      "name": "WordPress CMS + MariaDB",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "wordpress",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Full WordPress self-hosted blog & portal running Nginx + PHP 8.3 FPM + dedicated embedded MariaDB 11.4 database."
-    },
-    {
-      "id": "dolibarr",
-      "name": "Dolibarr ERP & CRM",
-      "category": "Productivity & Tools",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "dolibarr",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Complete open-source business ERP & CRM (invoicing, inventory, tickets, HR, accounting) with embedded MariaDB 11.4."
-    },
-    {
-      "id": "aria2",
-      "name": "Aria2 + AriaNg Web UI",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "aria2",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp",
-        "6800/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Multi-protocol HTTP/HTTPS/FTP/BitTorrent download manager paired with the modern AriaNg HTML5 Web UI."
-    },
-    {
-      "id": "borgbackup",
-      "name": "BorgBackup SSH Repository",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "borg",
+      "default_name": "git-srv",
       "default_ram": "256M",
       "default_cpus": "0-1",
       "ports": [
@@ -1058,365 +1601,59 @@
       "web_proto": "",
       "web_port": 0,
       "web_path": "",
-      "description": "Deduplicating, compressed, authenticated backup target using BorgBackup 1.4 over OpenSSH (/srv/borg)."
+      "description": "Lightweight self-hosted Git repository server over OpenSSH with /srv/git initialized and ready."
     },
     {
-      "id": "restic-rest-server",
-      "name": "Restic REST Backup Server",
-      "category": "Files & Media",
+      "id": "matomo",
+      "name": "Matomo Analytics",
+      "category": "Web & Dev",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "restic",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "8000/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 8000,
-      "web_path": "/metrics",
-      "description": "Fast append-only HTTP REST backend for Restic encrypted backups with Prometheus metrics on port 8000."
-    },
-    {
-      "id": "samba4",
-      "name": "Samba 4 SMB/CIFS NAS",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "samba4",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "445/tcp",
-        "139/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Windows/macOS/Linux SMB3 file sharing server exposing /srv/share over the LAN."
-    },
-    {
-      "id": "minidlna",
-      "name": "MiniDLNA UPnP Media",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "minidlna",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "8200/tcp",
-        "1900/udp"
-      ],
-      "web_proto": "http",
-      "web_port": 8200,
-      "web_path": "/",
-      "description": "Lightweight DLNA/UPnP media streaming server for Smart TVs, PS5, and media players with status UI (:8200)."
-    },
-    {
-      "id": "owntone",
-      "name": "OwnTone DAAP/AirPlay",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "owntone",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "3689/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 3689,
-      "web_path": "/",
-      "description": "Multi-room audio & podcast server supporting AirPlay, Chromecast, Apple Remote, MPD, and Web UI (:3689)."
-    },
-    {
-      "id": "tvheadend",
-      "name": "Tvheadend IPTV & DVR",
-      "category": "Files & Media",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "tvheadend",
-      "default_ram": "512M",
-      "default_cpus": "0-1",
-      "ports": [
-        "9981/tcp",
-        "9982/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 9981,
-      "web_path": "/",
-      "description": "IPTV, SAT>IP, and DVB-T/C/S TV streaming server and PVR recorder with Web UI (:9981) and HTSP (:9982)."
-    },
-    {
-      "id": "telegraf",
-      "name": "Telegraf Metrics Agent",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "telegraf",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "9273/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 9273,
-      "web_path": "/metrics",
-      "description": "Plugin-driven telemetry collector exposing CPU/RAM/Disk/Net stats on Prometheus /metrics (:9273) or InfluxDB."
-    },
-    {
-      "id": "prometheus-exporter",
-      "name": "Prometheus Node Exporter",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "prom-exp",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "9100/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 9100,
-      "web_path": "/metrics",
-      "description": "Native OpenWrt Lua/uhttpd Prometheus metrics exporter (sys, hwmon, netstat) ready for Grafana scraping on :9100."
-    },
-    {
-      "id": "nut-ups",
-      "name": "NUT UPS Monitor Server",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "nut-ups",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "3493/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Network UPS Tools server (preconfigured with dummy-ups simulator; switch driver to usbhid-ups for USB UPS hardware)."
-    },
-    {
-      "id": "apcupsd",
-      "name": "apcupsd APC UPS Daemon",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "apcupsd",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "3551/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "APC Back-UPS / Smart-UPS network daemon exposing NIS telemetry on TCP 3551 for LAN clients and dashboards."
-    },
-    {
-      "id": "asterisk",
-      "name": "Asterisk 20 IP-PBX VoIP",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "asterisk",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "5060/udp",
-        "5060/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Full Asterisk 20 SIP/PJSIP IP-PBX telephony server with RTP media engine for homelab & corporate VoIP."
-    },
-    {
-      "id": "mumble",
-      "name": "uMurmur (Mumble VoIP)",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "mumble",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
-        "64738/tcp",
-        "64738/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Low-latency encrypted Mumble voice chat server with auto-generated TLS certificate on port 64738."
-    },
-    {
-      "id": "vnstat",
-      "name": "vnStat 2 Bandwidth Monitor",
-      "category": "Monitoring & Alerts",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "vnstat",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Persistent SQLite hourly/daily/monthly network traffic & bandwidth logger with CLI and JSON export."
-    },
-    {
-      "id": "openldap",
-      "name": "OpenLDAP Directory Server",
-      "category": "Auth & Security",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "openldap",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "389/tcp",
-        "636/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Centralized LDAP/LDAPS enterprise identity directory pre-seeded with dc=pa200,dc=local and TLS certs."
-    },
-    {
-      "id": "clamav",
-      "name": "ClamAV Antivirus Engine",
-      "category": "Auth & Security",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "clamav",
+      "default_name": "matomo",
       "default_ram": "1024M",
       "default_cpus": "0-1",
       "ports": [
-        "3310/tcp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Open-source antivirus daemon (clamd :3310) and freshclam signature updater for scanning NAS files and mail relays."
-    },
-    {
-      "id": "fail2ban",
-      "name": "Fail2Ban Intrusion Guard",
-      "category": "Auth & Security",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "fail2ban",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Log-monitoring brute-force protection daemon (fail2ban-server + fail2ban-client) guarding SSH, Nginx, and services."
-    },
-    {
-      "id": "acme-ca",
-      "name": "acme.sh Auto TLS Client",
-      "category": "Auth & Security",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "acme-ca",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "Automated Let's Encrypt / ZeroSSL ACME client with 100+ DNS-01 provider plugins and cron renewal."
-    },
-    {
-      "id": "memcached",
-      "name": "Memcached In-Memory Cache",
-      "category": "Databases",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "memcached",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "11211/tcp",
-        "11211/udp"
-      ],
-      "web_proto": "",
-      "web_port": 0,
-      "web_path": "",
-      "description": "High-speed distributed memory object cache accelerating PHP, Python, WordPress, and web apps on port 11211."
-    },
-    {
-      "id": "adminer",
-      "name": "Adminer DB Web Manager",
-      "category": "Databases",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "adminer",
-      "default_ram": "128M",
-      "default_cpus": "0-1",
-      "ports": [
         "80/tcp"
       ],
       "web_proto": "http",
       "web_port": 80,
       "web_path": "/",
-      "description": "Single-file PHP 8.3 Web UI to administer remote MariaDB/MySQL, PostgreSQL, and SQLite databases."
+      "description": "GDPR-compliant privacy-first Google Analytics alternative powered by Nginx, PHP 8.3 FPM, and MariaDB 11.4."
     },
     {
-      "id": "phpmyadmin",
-      "name": "phpMyAdmin Web UI",
-      "category": "Databases",
+      "id": "nginx-php8",
+      "name": "Nginx + PHP 8.3 (LEMP)",
+      "category": "Web & Dev",
       "distro": "openwrt",
       "arch": "mips64",
-      "default_name": "phpmyadmin",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Official full-featured MariaDB & MySQL administration Web UI supporting remote database hosts out-of-the-box."
-    },
-    {
-      "id": "tasmoadmin",
-      "name": "TasmoAdmin IoT Console",
-      "category": "Automation & Scheduling",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "tasmoadmin",
-      "default_ram": "256M",
-      "default_cpus": "0-1",
-      "ports": [
-        "80/tcp"
-      ],
-      "web_proto": "http",
-      "web_port": 80,
-      "web_path": "/",
-      "description": "Centralized Web dashboard to discover, control, back up, and OTA-update all Tasmota ESP8266/ESP32 smart devices."
-    },
-    {
-      "id": "domoticz",
-      "name": "Domoticz Home Automation",
-      "category": "Automation & Scheduling",
-      "distro": "openwrt",
-      "arch": "mips64",
-      "default_name": "domoticz",
+      "default_name": "web-lemp",
       "default_ram": "512M",
       "default_cpus": "0-1",
       "ports": [
-        "8080/tcp"
+        "80/tcp",
+        "443/tcp"
       ],
       "web_proto": "http",
-      "web_port": 8080,
+      "web_port": 80,
       "web_path": "/",
-      "description": "Lightweight C++ smart-home automation hub with MQTT, Lua/dzVents/Python rules, and full Web UI on port 8080."
+      "description": "High-performance Nginx SSL web server with PHP 8.3 FPM, SQLite/PDO, cURL, mbstring, and OPcache."
+    },
+    {
+      "id": "typecho",
+      "name": "Typecho Blog",
+      "category": "Web & Dev",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "typecho",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Ultra-lightweight Markdown PHP 8.3 blogging engine pre-installed with SQLite3 and Nginx."
     }
   ],
   "version": "3.0",
