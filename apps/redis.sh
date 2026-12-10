@@ -4,10 +4,13 @@ set -eu
 opkg update
 opkg install redis-server redis-cli
 
-mkdir -p /srv/redis
+DATA_ROOT="/srv"
+[ -n "${PA200_DATA_DIR:-}" ] && [ -d "${PA200_DATA_DIR}" ] && DATA_ROOT="${PA200_DATA_DIR}"
+REDIS_DIR="${DATA_ROOT}/redis"
+mkdir -p "$REDIS_DIR"
 sed -i 's/^bind .*/bind 0.0.0.0/' /etc/redis.conf 2>/dev/null || true
 sed -i 's/^protected-mode yes/protected-mode no/' /etc/redis.conf 2>/dev/null || true
-sed -i 's|^dir .*|dir /srv/redis|' /etc/redis.conf 2>/dev/null || true
+sed -i "s|^dir .*|dir ${REDIS_DIR}|" /etc/redis.conf 2>/dev/null || true
 
 /etc/init.d/redis enable
 /etc/init.d/redis restart

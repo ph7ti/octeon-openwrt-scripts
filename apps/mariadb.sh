@@ -4,7 +4,10 @@ set -eu
 opkg update
 opkg install mariadb-server mariadb-client openssl-util
 
-mkdir -p /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl
+DATA_ROOT="/srv"
+[ -n "${PA200_DATA_DIR:-}" ] && [ -d "${PA200_DATA_DIR}" ] && DATA_ROOT="${PA200_DATA_DIR}"
+MYSQL_DIR="${DATA_ROOT}/mysql"
+mkdir -p "$MYSQL_DIR" /var/run/mysql /var/log/mysql /etc/mysql/ssl
 
 # Pre-generate TLS cert/key cleanly via openssl (3s) so MariaDB 11.4 does not stall in auto-keygen on MIPS64
 if [ ! -f /etc/mysql/ssl/server-cert.pem ] || [ ! -f /etc/mysql/ssl/server-key.pem ]; then
@@ -16,22 +19,22 @@ if [ ! -f /etc/mysql/ssl/server-cert.pem ] || [ ! -f /etc/mysql/ssl/server-key.p
 fi
 
 if [ -f /etc/mysql/conf.d/50-server.cnf ]; then
-	sed -i 's|^[#[:space:]]*datadir[[:space:]]*=.*|datadir = /srv/mysql|' /etc/mysql/conf.d/50-server.cnf
+	sed -i "s|^[#[:space:]]*datadir[[:space:]]*=.*|datadir = ${MYSQL_DIR}|" /etc/mysql/conf.d/50-server.cnf
 	sed -i 's|^[#[:space:]]*bind-address[[:space:]]*=.*|bind-address = 0.0.0.0|' /etc/mysql/conf.d/50-server.cnf
 	sed -i 's|^[#[:space:]]*ssl-cert[[:space:]]*=.*|ssl-cert = /etc/mysql/ssl/server-cert.pem|' /etc/mysql/conf.d/50-server.cnf
 	sed -i 's|^[#[:space:]]*ssl-key[[:space:]]*=.*|ssl-key = /etc/mysql/ssl/server-key.pem|' /etc/mysql/conf.d/50-server.cnf
-	grep -qE '^[[:space:]]*datadir[[:space:]]*=' /etc/mysql/conf.d/50-server.cnf || printf '\ndatadir = /srv/mysql\n' >> /etc/mysql/conf.d/50-server.cnf
+	grep -qE '^[[:space:]]*datadir[[:space:]]*=' /etc/mysql/conf.d/50-server.cnf || printf "\ndatadir = %s\n" "$MYSQL_DIR" >> /etc/mysql/conf.d/50-server.cnf
 	grep -qE '^[[:space:]]*bind-address[[:space:]]*=' /etc/mysql/conf.d/50-server.cnf || printf 'bind-address = 0.0.0.0\n' >> /etc/mysql/conf.d/50-server.cnf
 	grep -qE '^[[:space:]]*ssl-cert[[:space:]]*=' /etc/mysql/conf.d/50-server.cnf || printf 'ssl-cert = /etc/mysql/ssl/server-cert.pem\n' >> /etc/mysql/conf.d/50-server.cnf
 	grep -qE '^[[:space:]]*ssl-key[[:space:]]*=' /etc/mysql/conf.d/50-server.cnf || printf 'ssl-key = /etc/mysql/ssl/server-key.pem\n' >> /etc/mysql/conf.d/50-server.cnf
 fi
 
-if [ ! -f /srv/mysql/mysql/tables_priv.MAD ]; then
-	mysql_install_db --force --skip-name-resolve --skip-test-db --basedir=/usr --datadir=/srv/mysql
+if [ ! -f "$MYSQL_DIR/mysql/tables_priv.MAD" ]; then
+	mysql_install_db --force --skip-name-resolve --skip-test-db --basedir=/usr --datadir="$MYSQL_DIR"
 fi
 VER="$(mysqld --version | sed -n 's|.*Ver[[:blank:]]*\([0-9.]*\)-.*|\1|p')"
-[ -n "$VER" ] && echo "$VER" > /srv/mysql/.version
-chown -Rh mariadb:mariadb /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl 2>/dev/null || true
+[ -n "$VER" ] && echo "$VER" > "$MYSQL_DIR/.version"
+chown -Rh mariadb:mariadb "$MYSQL_DIR" /var/run/mysql /var/log/mysql /etc/mysql/ssl 2>/dev/null || true
 
 if [ -f /etc/config/mysqld ]; then
 	uci -q set mysqld.general.enabled='1'

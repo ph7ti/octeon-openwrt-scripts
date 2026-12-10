@@ -4,9 +4,11 @@ set -eu
 opkg update
 opkg install pgsql-server pgsql-cli pgsql-cli-extra sudo
 
-PGDATA="/srv/pgsql/data"
+DATA_ROOT="/srv"
+[ -n "${PA200_DATA_DIR:-}" ] && [ -d "${PA200_DATA_DIR}" ] && DATA_ROOT="${PA200_DATA_DIR}"
+PGDATA="${DATA_ROOT}/pgsql/data"
 mkdir -p "$PGDATA" /var/run/postgresql
-chown -R postgres:postgres /srv/pgsql /var/run/postgresql
+chown -R postgres:postgres "${DATA_ROOT}/pgsql" /var/run/postgresql
 cd /
 
 if [ ! -f "$PGDATA/PG_VERSION" ]; then
