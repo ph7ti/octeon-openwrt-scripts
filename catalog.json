@@ -2211,9 +2211,162 @@
       "web_port": 80,
       "web_path": "/",
       "description": "Ultra-lightweight Markdown PHP 8.3 blogging engine pre-installed with SQLite3 and Nginx."
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "category": "Databases",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "valkey",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "6379/tcp"
+      ],
+      "web_proto": "none",
+      "web_port": 6379,
+      "web_path": "/",
+      "description": "High-performance open-source in-memory key-value datastore (Redis fork) cross-compiled natively for MIPS64 with RDB/AOF persistence."
+    },
+    {
+      "id": "nzbget",
+      "name": "NZBGet",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nzbget",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "6789/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 6789,
+      "web_path": "/",
+      "description": "Lightweight C++ Usenet NZB binary downloader cross-compiled for MIPS64 with integrated web dashboard."
+    },
+    {
+      "id": "owntracks-recorder",
+      "name": "OwnTracks Recorder",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "owntracks",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8083/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8083,
+      "web_path": "/",
+      "description": "Private location tracking & telemetry backend (LMDB + HTTP/MQTT) cross-compiled natively for MIPS64."
+    },
+    {
+      "id": "yourls",
+      "name": "YOURLS",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "yourls",
+      "default_ram": "384M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/admin/",
+      "description": "Self-hosted URL shortener & link analytics suite running on PHP 8.3, Nginx, and MariaDB 11.4."
+    },
+    {
+      "id": "joomla",
+      "name": "Joomla 6 CMS",
+      "category": "Web & Dev",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "joomla",
+      "default_ram": "384M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Full-featured extensible PHP 8.3 Content Management System backed by Nginx and MariaDB 11.4."
+    },
+    {
+      "id": "organizr",
+      "name": "Organizr v2",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "organizr",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Unified homelab web portal & service dashboard on PHP 8.3, Nginx, and SQLite."
+    },
+    {
+      "id": "freescout",
+      "name": "FreeScout Help Desk",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "freescout",
+      "default_ram": "384M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Self-hosted PHP 8.3 help desk & shared email inbox (Help Scout alternative) with Nginx, cron scheduler, and MariaDB 11.4."
+    },
+    {
+      "id": "cypht",
+      "name": "Cypht Webmail",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "cypht",
+      "default_ram": "384M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Lightweight unified IMAP/SMTP webmail & RSS reader running on PHP 8.3, Nginx, and MariaDB 11.4."
+    },
+    {
+      "id": "leantime",
+      "name": "Leantime",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "leantime",
+      "default_ram": "384M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Open-source project management, Kanban & strategy platform on PHP 8.3, Nginx, and MariaDB 11.4."
     }
   ],
-  "version": "3.2.0",
+  "version": "3.3.0",
   "repository": "https://github.com/ph7ti/octeon-openwrt-scripts",
   "arch": "mips64_octeonplus",
   "base_os": "OpenWrt 24.10 Lite (Slim Server)"

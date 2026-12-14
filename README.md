@@ -6,7 +6,7 @@
     <a href="https://github.com/ph7ti/port_openwrt_to_pa200"><img src="https://img.shields.io/badge/Parent%20Project-PA--200%20OpenWrt-00a8e8?style=flat-square" alt="Parent Project" /></a>
     <img src="https://img.shields.io/badge/Arch-mips64__octeonplus%20(BE)-10b981?style=flat-square" alt="MIPS64 OcteonPlus" />
     <img src="https://img.shields.io/badge/Base%20OS-OpenWrt%2024.10%20Lite-0ea5e9?style=flat-square" alt="OpenWrt Lite" />
-    <img src="https://img.shields.io/badge/Verified%20Apps-127-22c55e?style=flat-square" alt="Verified Apps" />
+    <img src="https://img.shields.io/badge/Verified%20Apps-136-22c55e?style=flat-square" alt="Verified Apps" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License" /></a>
   </p>
 </div>
@@ -47,7 +47,7 @@ Many recipes here adapt concepts, configurations, and application choices from `
 
 ## How It Works (On-Demand Architecture)
 
-- **Internet access required:** Hosts sync only the lightweight [`catalog.json`](catalog.json) (`~36 KB`, `< 2s`), and download the individual `apps/<app-id>.sh` script **on demand** when the user selects an app to deploy.
+- **Internet access required:** Hosts sync only the lightweight [`catalog.json`](catalog.json) (`~39 KB`, `< 2s`), and download the individual `apps/<app-id>.sh` script **on demand** when the user selects an app to deploy.
 - **PA-200 Integration:** On PA-200 firmware `v5.2.0+`, simply open **Containers (LXC) → App Store / Scripts** in LuCI or run:
   ```sh
   pa200-app-deploy sync
@@ -63,9 +63,9 @@ Many recipes here adapt concepts, configurations, and application choices from `
 
 ## Persistent Data Dir (`--data-dir` / `/data`)
 
-All **120 stateful recipes** support the optional **Persistent Data Dir** feature (`--data-dir /srv/lxc-data/<name>` → bind-mounted at `/data` inside the container with `PA200_DATA_DIR=/data`):
+All **129 stateful recipes** support the optional **Persistent Data Dir** feature (`--data-dir /srv/lxc-data/<name>` → bind-mounted at `/data` inside the container with `PA200_DATA_DIR=/data`):
 - **Opt-in & non-breaking:** When `--data-dir` is omitted, recipes ignore `/data` and keep their traditional container-local paths (`/srv/...`, `/etc/...`, `/var/...`).
-- **Survives destroy & reprovision:** When `--data-dir` is set, databases (`MariaDB`, `PostgreSQL`, `SQLite`, `Redis`, `Prometheus`, `VictoriaMetrics`, `VictoriaLogs`), uploads, PKI/TLS keys, and user-edited configurations are stored in `/data` and linked cleanly. Reprovisioning against an existing `--data-dir` **never overwrites** pre-existing databases, secrets, `.env` files, or customized configs.
+- **Survives destroy & reprovision:** When `--data-dir` is set, databases (`MariaDB`, `PostgreSQL`, `SQLite`, `Valkey`/`Redis`, `Prometheus`, `VictoriaMetrics`, `VictoriaLogs`), uploads, PKI/TLS keys, and user-edited configurations are stored in `/data` and linked cleanly. Reprovisioning against an existing `--data-dir` **never overwrites** pre-existing databases, secrets, `.env` files, or customized configs.
 - **OpenWrt `/var` tmpfs safety:** Daemons storing state under `/var` (`ZeroTier`, `SoftEther`, `NetBird`, `OpenLDAP`, `Domoticz`, `BIND9`, `Knot DNS`, `Kea DHCP`, `vnStat`, `OwnTone`) point state directly to `/data/...` or re-bind on service startup so data survives both container reboots and full rebuilds.
 - **Stateless apps (7):** `adminer`, `cyberchef`, `espconnect`, `fladder`, `it-tools`, `prometheus-exporter`, and `tor-snowflake` store no persistent runtime state.
 
@@ -76,7 +76,7 @@ pa200-app-deploy install mariadb --name my-db --ip dhcp --data-dir /srv/lxc-data
 
 ---
 
-## Verified Catalog (127 Apps Across 10 Categories)
+## Verified Catalog (136 Apps Across 10 Categories)
 
 Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** (Palo Alto PA-200, Cavium Octeon II CN6320, OpenWrt 24.10):
 
@@ -209,11 +209,25 @@ Every recipe below has been **E2E-tested on real `mips64_octeonplus` hardware** 
 | **Web & Dev** | `nginx-php8` | Nginx + PHP 8.3 (LEMP) | 512M | `80/tcp`, `443/tcp` (Web `:80/`) | High-performance Nginx SSL web server with PHP 8.3 FPM, SQLite/PDO, cURL, mbstring, and OPcache. |
 | **Web & Dev** | `nginx-ui` | Nginx-UI Console | 256M | `9000/tcp`, `80/tcp`, `443/tcp` (Web `:9000/`) | Modern web management dashboard for Nginx vhosts, TLS certificates, live logs, and reverse proxy rules. |
 | **Web & Dev** | `typecho` | Typecho Blog | 256M | `80/tcp` (Web `:80/`) | Ultra-lightweight Markdown PHP 8.3 blogging engine pre-installed with SQLite3 and Nginx. |
+| **Databases** | `valkey` | Valkey | 256M | `6379/tcp` (Web `:6379/`) | High-performance open-source in-memory key-value datastore (Redis fork) cross-compiled natively for MIPS64 with RDB/AOF persistence. |
+| **Files & Media** | `nzbget` | NZBGet | 256M | `6789/tcp` (Web `:6789/`) | Lightweight C++ Usenet NZB binary downloader cross-compiled for MIPS64 with integrated web dashboard. |
+| **Monitoring & Alerts** | `owntracks-recorder` | OwnTracks Recorder | 256M | `8083/tcp` (Web `:8083/`) | Private location tracking & telemetry backend (LMDB + HTTP/MQTT) cross-compiled natively for MIPS64. |
+| **Productivity & Tools** | `yourls` | YOURLS | 384M | `80/tcp` (Web `:80/admin/`) | Self-hosted URL shortener & link analytics suite running on PHP 8.3, Nginx, and MariaDB 11.4. |
+| **Web & Dev** | `joomla` | Joomla 6 CMS | 384M | `80/tcp` (Web `:80/`) | Full-featured extensible PHP 8.3 Content Management System backed by Nginx and MariaDB 11.4. |
+| **Productivity & Tools** | `organizr` | Organizr v2 | 256M | `80/tcp` (Web `:80/`) | Unified homelab web portal & service dashboard on PHP 8.3, Nginx, and SQLite. |
+| **Productivity & Tools** | `freescout` | FreeScout Help Desk | 384M | `80/tcp` (Web `:80/`) | Self-hosted PHP 8.3 help desk & shared email inbox (Help Scout alternative) with Nginx, cron scheduler, and MariaDB 11.4. |
+| **Productivity & Tools** | `cypht` | Cypht Webmail | 384M | `80/tcp` (Web `:80/`) | Lightweight unified IMAP/SMTP webmail & RSS reader running on PHP 8.3, Nginx, and MariaDB 11.4. |
+| **Productivity & Tools** | `leantime` | Leantime | 384M | `80/tcp` (Web `:80/`) | Open-source project management, Kanban & strategy platform on PHP 8.3, Nginx, and MariaDB 11.4. |
 
-### Wave 5 Compatibility Notes & Exclusions
+### Wave 5 & Wave N Compatibility Notes
 
-- **Included & Verified in Wave 5 (32 apps):** 24 Go `mips64` apps (4 official upstream `linux-mips64` releases + 20 `mips64` cross-compiled binaries hosted in [`bins-wave5`](https://github.com/ph7ti/octeon-openwrt-scripts/releases/tag/bins-wave5)) and 8 pure-Python 3.11 apps (`apprise-api`, `kapowarr`, `lidify`, `medusa`, `mylar3`, `scraparr`, `sonobarr`, `tautulli`).
-- **Excluded / Deferred from OpenWrt 24.10 Lite Wave 5:** Python candidates requiring Rust/`pydantic-core`/`maturin`, native C++ wheels unavailable for `mips64`, or Python ≥3.12 (`anki-sync-server`, `beaverhabits`, `certmate`, `deluge`, `floppy`, `lazylibrarian`, `notediscovery`, `ownfoil`, `pegaprox`, `pyload`, `sabnzbd`, `yamtrack`) remain queued for Wave N (`Gentoo mips3_n64` / hybrid port evaluation).
+- **Wave 5 Verified (32 apps):** 24 Go `mips64` apps (4 official upstream `linux-mips64` releases + 20 `mips64` cross-compiled binaries hosted in [`bins-wave5`](https://github.com/ph7ti/octeon-openwrt-scripts/releases/tag/bins-wave5)) and 8 pure-Python 3.11 apps (`apprise-api`, `kapowarr`, `lidify`, `medusa`, `mylar3`, `scraparr`, `sonobarr`, `tautulli`).
+- **Wave N Batch 1 Verified (9 apps — Track N1 OpenWrt Lite Hybrid):**
+  - **Native `mips64_octeonplus` musl C/C++ cross-compilations** hosted in [`bins-waveN`](https://github.com/ph7ti/octeon-openwrt-scripts/releases/tag/bins-waveN): `valkey` (`9.2.2`), `nzbget` (`26.3`), and `owntracks-recorder` (`1.0.7` with LMDB).
+  - **PHP 8.3 + Nginx / MariaDB 11.4 / SQLite** prebuilt releases with native `--data-dir` (`/data`) persistence: `yourls`, `joomla`, `organizr`, `freescout`, `cypht`, and `leantime`.
+- **Wave N Tier 2 Roadmap — Gentoo `mips3_n64` (`--distro gentoo`):**
+  - Applications requiring **PHP ≥8.4**, **Ruby**, **Rust/maturin Python wheels** (`calibreweb`, `anki-sync-server`, `deluge`, `sabnzbd`, `beaverhabits`, `certmate`, `lazylibrarian`, `notediscovery`, `pyload`, `yamtrack`), or heavyweight multi-runtime stacks (`2fauth`, `bookstack`, `firefly`, `freshrss`, `ghost`, `gitlab`, `homebox`, `invoiceninja`, `kimai`, `koel`, `lychee`, `mastodon`, `netbox`, `nextcloudpi`, `openwebui`, `osticket`, `snipeit`, `zabbix`) are queued for **Tier 2 (`stage3-mips3_n64-openrc`)** compilation recipes.
+  - **Firmware Prerequisite (`pa200-lxc-provision`):** Gentoo's autobuild index (`distfiles.gentoo.org/releases/mips/autobuilds/latest-stage3-mips3_n64-openrc.txt`) now publishes timestamped paths (`YYYYMMDDTHHMMSSZ/stage3-mips3_n64-openrc-*.tar.xz`, `~263 MB`) and omits high-level web stacks from `binpackages/23.0/mips3_n64/`. Firmware `pa200-lxc-provision` must match `[^ ]*stage3-mips3_n64-openrc-[^ ]*\.tar\.xz` from `latest-stage3-mips3_n64-openrc.txt` instead of `current-stage3-mips3_n64-openrc/^stage3-` before native `--distro gentoo` provisioning is enabled out of the box.
 
 ---
 
