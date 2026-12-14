@@ -1,13 +1,53 @@
 #!/bin/sh
 # PA-200 Community Script: MariaDB 11.4 LTS Server
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 opkg install mariadb-server mariadb-client openssl-util
 
-DATA_ROOT="/srv"
-[ -n "${PA200_DATA_DIR:-}" ] && [ -d "${PA200_DATA_DIR}" ] && DATA_ROOT="${PA200_DATA_DIR}"
+DATA_ROOT="${PERSIST_DIR:-/srv}"
 MYSQL_DIR="${DATA_ROOT}/mysql"
-mkdir -p "$MYSQL_DIR" /var/run/mysql /var/log/mysql /etc/mysql/ssl
+pa200_bind_persist /etc/mysql/ssl mysql-ssl
+mkdir -p "$MYSQL_DIR" /srv /var/run/mysql /var/log/mysql /etc/mysql/ssl
+if [ -n "$PERSIST_DIR" ] && [ ! -e /srv/mysql ]; then
+	ln -s "$MYSQL_DIR" /srv/mysql
+fi
 
 # Pre-generate TLS cert/key cleanly via openssl (3s) so MariaDB 11.4 does not stall in auto-keygen on MIPS64
 if [ ! -f /etc/mysql/ssl/server-cert.pem ] || [ ! -f /etc/mysql/ssl/server-key.pem ]; then
@@ -34,7 +74,7 @@ if [ ! -f "$MYSQL_DIR/mysql/tables_priv.MAD" ]; then
 fi
 VER="$(mysqld --version | sed -n 's|.*Ver[[:blank:]]*\([0-9.]*\)-.*|\1|p')"
 [ -n "$VER" ] && echo "$VER" > "$MYSQL_DIR/.version"
-chown -Rh mariadb:mariadb "$MYSQL_DIR" /var/run/mysql /var/log/mysql /etc/mysql/ssl 2>/dev/null || true
+chown -R mariadb:mariadb "$MYSQL_DIR" /var/run/mysql /var/log/mysql /etc/mysql/ssl/ 2>/dev/null || true
 
 if [ -f /etc/config/mysqld ]; then
 	uci -q set mysqld.general.enabled='1'

@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Nextcloud Self-Hosted Cloud Drive (Nginx + PHP 8.3 + MariaDB + Redis)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="mariadb-server mariadb-client redis-server redis-cli openssl-util nginx-ssl curl bzip2 tar ca-bundle php8-fpm php8-cli php8-mod-bcmath php8-mod-ctype php8-mod-curl php8-mod-dom php8-mod-exif php8-mod-fileinfo php8-mod-filter php8-mod-ftp php8-mod-gd php8-mod-gmp php8-mod-iconv php8-mod-intl php8-mod-mbstring php8-mod-mysqli php8-mod-mysqlnd php8-mod-opcache php8-mod-openssl php8-mod-pcntl php8-mod-pdo php8-mod-pdo-mysql php8-mod-phar php8-mod-session php8-mod-simplexml php8-mod-sodium php8-mod-sysvsem php8-mod-xml php8-mod-xmlreader php8-mod-xmlwriter php8-mod-zip php8-pecl-imagick php8-pecl-redis"
 opkg install $PKGS || {
@@ -9,6 +46,8 @@ opkg install $PKGS || {
 	opkg install $PKGS
 }
 
+pa200_bind_persist /srv/mysql mysql mariadb:mariadb
+pa200_bind_persist /etc/mysql/ssl mysql-ssl
 mkdir -p /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl
 if [ ! -f /etc/mysql/ssl/server-cert.pem ] || [ ! -f /etc/mysql/ssl/server-key.pem ]; then
 	openssl req -x509 -nodes -newkey rsa:2048 -days 3650 \
@@ -31,6 +70,7 @@ fi
 VER="$(mysqld --version | sed -n 's|.*Ver[[:blank:]]*\([0-9.]*\)-.*|\1|p')"
 [ -n "$VER" ] && echo "$VER" > /srv/mysql/.version
 chown -Rh mariadb:mariadb /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl 2>/dev/null || true
+[ -n "$PERSIST_DIR" ] && chown -R mariadb:mariadb "${PERSIST_DIR}/mysql" 2>/dev/null || true
 
 if [ -f /etc/config/mysqld ]; then
 	uci -q set mysqld.general.enabled='1'
@@ -59,11 +99,15 @@ GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextcloud'@'127.0.0.1';
 GRANT ALL PRIVILEGES ON nextcloud.* TO 'nextcloud'@'localhost';
 FLUSH PRIVILEGES;"
 
+pa200_bind_persist /srv/nextcloud-data nextcloud-data nobody:nogroup
 mkdir -p /srv/nextcloud /srv/nextcloud-data /etc/nginx/conf.d /var/log/nginx
 curl -fsSL "https://download.nextcloud.com/server/releases/latest-31.tar.bz2" -o /srv/nextcloud.tar.bz2
 tar -xjf /srv/nextcloud.tar.bz2 -C /srv/nextcloud --strip-components=1
 rm -f /srv/nextcloud.tar.bz2
+pa200_bind_persist /srv/nextcloud/config nextcloud-config nobody:nogroup
+pa200_bind_persist /srv/nextcloud/apps nextcloud-apps nobody:nogroup
 chown -R nobody:nogroup /srv/nextcloud /srv/nextcloud-data
+[ -n "$PERSIST_DIR" ] && chown -R nobody:nogroup "${PERSIST_DIR}/nextcloud-data" "${PERSIST_DIR}/nextcloud-config" "${PERSIST_DIR}/nextcloud-apps" 2>/dev/null || true
 
 sed -i 's|^listen = .*|listen = 127.0.0.1:9000|' /etc/php8-fpm.d/www.conf 2>/dev/null || true
 sed -i 's|^doc_root[[:space:]]*=.*|doc_root =|' /etc/php.ini 2>/dev/null || true
@@ -77,6 +121,7 @@ CONT_IP="$(ip -4 addr show eth0 2>/dev/null | sed -n 's|.*inet \([0-9.]*\)/.*|\1
 
 (
 	cd /srv/nextcloud
+if [ ! -f /srv/nextcloud/config/config.php ]; then
 	php-cli -d memory_limit=512M occ maintenance:install \
 		--database mysql \
 		--database-host 127.0.0.1 \
@@ -86,6 +131,7 @@ CONT_IP="$(ip -4 addr show eth0 2>/dev/null | sed -n 's|.*inet \([0-9.]*\)/.*|\1
 		--admin-user admin \
 		--admin-pass "${ADMIN_PASS}" \
 		--data-dir /srv/nextcloud-data >/tmp/nextcloud_occ.log 2>&1 || true
+fi
 	if [ -f /srv/nextcloud/config/config.php ]; then
 		php-cli -d memory_limit=512M occ config:system:set trusted_domains 0 --value="localhost" >/dev/null 2>&1 || true
 		[ -n "$CONT_IP" ] && php-cli -d memory_limit=512M occ config:system:set trusted_domains 1 --value="$CONT_IP" >/dev/null 2>&1 || true

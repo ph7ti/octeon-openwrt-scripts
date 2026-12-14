@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Nagios Core 4.5.15 + Nagios Plugins (Lighttpd CGI + PHP 8.3)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="lighttpd lighttpd-mod-cgi lighttpd-mod-fastcgi lighttpd-mod-alias lighttpd-mod-redirect lighttpd-mod-auth lighttpd-mod-authn_file php8-fpm php8-cli openssl-util curl tar gzip ca-bundle libltdl7 libgd libpng libjpeg-turbo libopenssl3 zlib iputils-ping"
 opkg install $PKGS || {
@@ -20,12 +57,15 @@ TAR_URL="https://github.com/ph7ti/octeon-openwrt-scripts/releases/download/bins-
 curl -fsSL "$TAR_URL" -o /tmp/nagios-mips64.tar.gz
 tar -xzf /tmp/nagios-mips64.tar.gz -C /opt
 rm -f /tmp/nagios-mips64.tar.gz
+pa200_bind_persist /opt/nagios/etc nagios-etc nagios:nagios
+pa200_bind_persist /opt/nagios/var nagios-var nagios:nagios
 
 mkdir -p /opt/nagios/var/rw /opt/nagios/var/spool/checkresults /opt/nagios/var/archives
-chown -R nagios:nagios /opt/nagios
+chown -R nagios:nagios /opt/nagios /opt/nagios/etc/ /opt/nagios/var/
 chmod 2775 /opt/nagios/var/rw
 chmod +x /opt/nagios/bin/nagios /opt/nagios/bin/nagiostats /opt/nagios/sbin/*.cgi /opt/nagios/libexec/* 2>/dev/null || true
 
+if [ ! -f /opt/nagios/etc/htpasswd.users ]; then
 NAGIOS_PASS="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 14 || echo 'pa200nagios')"
 [ -n "$NAGIOS_PASS" ] || NAGIOS_PASS="pa200nagios"
 HASH="$(openssl passwd -apr1 "$NAGIOS_PASS")"
@@ -33,6 +73,9 @@ printf 'nagiosadmin:%s\n' "$HASH" > /opt/nagios/etc/htpasswd.users
 chown root:www-data /opt/nagios/etc/htpasswd.users
 chmod 640 /opt/nagios/etc/htpasswd.users
 
+else
+	NAGIOS_PASS="<preserved from /data>"
+fi
 # Validate Nagios config
 /opt/nagios/bin/nagios -v /opt/nagios/etc/nagios.cfg
 

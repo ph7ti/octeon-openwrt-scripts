@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Pi.Alert LAN Intrusion & Device Monitor (Nginx + PHP 8.3 + SQLite3 + Python 3)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="nginx-ssl curl tar ca-bundle sudo sqlite3-cli arp-scan arp-scan-database fping nmap wakeonlan avahi-utils php8-fpm php8-cli php8-mod-ctype php8-mod-curl php8-mod-dom php8-mod-fileinfo php8-mod-filter php8-mod-iconv php8-mod-mbstring php8-mod-opcache php8-mod-openssl php8-mod-pdo php8-mod-pdo-sqlite php8-mod-session php8-mod-simplexml php8-mod-sqlite3 php8-mod-xml php8-mod-zip python3 python3-requests python3-cryptography python3-aiohttp python3-paho-mqtt python3-pip"
 opkg install $PKGS || {
@@ -16,6 +53,9 @@ mkdir -p /opt /srv/www /usr/share/ieee-data /var/lib/ieee-data /etc/nginx/conf.d
 curl -fsSL "https://github.com/leiweibau/Pi.Alert/raw/main/tar/pialert_latest.tar" -o /tmp/pialert_latest.tar
 tar -xf /tmp/pialert_latest.tar -C /opt
 rm -f /tmp/pialert_latest.tar
+pa200_bind_persist /opt/pialert/db pialert-db nobody:nogroup
+pa200_bind_persist /opt/pialert/config pialert-config nobody:nogroup
+pa200_bind_persist /opt/pialert/front/reports pialert-reports nobody:nogroup
 
 if [ -f /opt/pialert/back/update_vendors.sh ]; then
 	sed -i 's|^sudo aria2c .*|true # skip aria2c in openwrt|' /opt/pialert/back/update_vendors.sh || true
@@ -41,7 +81,7 @@ if [ -n "$SUBNET" ] && [ -f /opt/pialert/config/pialert.conf ]; then
 	sed -i "s#192\.168\.1\.0/24#${SUBNET}#g" /opt/pialert/config/pialert.conf || true
 fi
 
-chown -R nobody:nogroup /opt/pialert/db /opt/pialert/front/reports /opt/pialert/config /opt/pialert/log
+chown -R nobody:nogroup /opt/pialert/db/ /opt/pialert/front/reports/ /opt/pialert/config/ /opt/pialert/log
 chmod -R 775 /opt/pialert/db /opt/pialert/db/temp /opt/pialert/config /opt/pialert/front/reports
 
 cat > /usr/bin/scan <<'SH'

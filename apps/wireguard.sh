@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Isolated WireGuard VPN Concentrator (+ QR Codes)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 opkg install wireguard-tools qrencode ip-full ca-bundle || {
 	sleep 3
@@ -10,6 +47,7 @@ opkg install wireguard-tools qrencode ip-full ca-bundle || {
 
 mkdir -p /etc/wireguard
 chmod 700 /etc/wireguard
+pa200_bind_persist /etc/wireguard wireguard
 
 if [ ! -f /etc/wireguard/server.key ]; then
 	umask 077
@@ -24,6 +62,7 @@ CLI_PUB="$(cat /etc/wireguard/client1.pub)"
 CT_IP="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src") {print $(i+1); exit}}' || true)"
 CT_IP="${CT_IP:-<container-ip>}"
 
+if [ ! -f /etc/wireguard/wg0.conf ]; then
 cat > /etc/wireguard/wg0.conf <<CONF
 [Interface]
 PrivateKey = ${SRV_PRIV}
@@ -50,6 +89,7 @@ PersistentKeepalive = 25
 CONF
 chmod 600 /etc/wireguard/client1.conf
 
+fi
 cat > /etc/init.d/wg-server <<'INIT'
 #!/bin/sh /etc/rc.common
 START=90

@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Webtrees Genealogy Platform (Nginx + PHP 8.3 + MariaDB 11.4)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="mariadb-server mariadb-client openssl-util nginx-ssl curl unzip ca-bundle php8-fpm php8-cli php8-mod-bcmath php8-mod-ctype php8-mod-curl php8-mod-dom php8-mod-fileinfo php8-mod-filter php8-mod-gd php8-mod-iconv php8-mod-intl php8-mod-mbstring php8-mod-opcache php8-mod-openssl php8-mod-pdo php8-mod-pdo-mysql php8-mod-session php8-mod-simplexml php8-mod-xml php8-mod-zip"
 opkg install $PKGS || {
@@ -9,6 +46,8 @@ opkg install $PKGS || {
 	opkg install $PKGS
 }
 
+pa200_bind_persist /srv/mysql mysql mariadb:mariadb
+pa200_bind_persist /etc/mysql/ssl mysql-ssl
 mkdir -p /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl
 if [ ! -f /etc/mysql/ssl/server-cert.pem ] || [ ! -f /etc/mysql/ssl/server-key.pem ]; then
 	openssl req -x509 -nodes -newkey rsa:2048 -days 3650 \
@@ -31,6 +70,7 @@ fi
 VER="$(mysqld --version | sed -n 's|.*Ver[[:blank:]]*\([0-9.]*\)-.*|\1|p')"
 [ -n "$VER" ] && echo "$VER" > /srv/mysql/.version
 chown -Rh mariadb:mariadb /srv/mysql /var/run/mysql /var/log/mysql /etc/mysql/ssl 2>/dev/null || true
+[ -n "$PERSIST_DIR" ] && chown -R mariadb:mariadb "${PERSIST_DIR}/mysql" 2>/dev/null || true
 
 if [ -f /etc/config/mysqld ]; then
 	uci -q set mysqld.general.enabled='1'
@@ -71,6 +111,7 @@ if [ -d /srv/webtrees/webtrees ]; then
 fi
 rm -f /srv/webtrees.zip
 chown -R nobody:nogroup /srv/webtrees
+pa200_bind_persist /srv/webtrees/data webtrees-data nobody:nogroup
 
 cat > /etc/nginx/conf.d/pa200-webtrees.conf <<'NGINX'
 server {

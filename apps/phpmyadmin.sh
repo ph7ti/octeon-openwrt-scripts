@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: phpMyAdmin Web UI for MariaDB / MySQL
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="nginx-ssl curl tar gzip ca-bundle php8-fpm php8-mod-ctype php8-mod-filter php8-mod-gd php8-mod-iconv php8-mod-mbstring php8-mod-mysqli php8-mod-opcache php8-mod-openssl php8-mod-session php8-mod-xml php8-mod-zip"
 opkg install $PKGS || {
@@ -14,7 +51,10 @@ curl -fsSL "https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-l
 tar -xzf /srv/pma.tar.gz -C /srv/phpmyadmin --strip-components=1
 rm -f /srv/pma.tar.gz
 
+pa200_bind_file /srv/phpmyadmin/config.inc.php phpmyadmin-config.inc.php
+if [ ! -f /srv/phpmyadmin/config.inc.php ]; then
 SECRET="$(tr -dc 'a-zA-Z0-9' </dev/urandom 2>/dev/null | head -c 32 || echo 'pa200pmaBlowfishSecretKey12345678')"
+fi
 mkdir -p /srv/phpmyadmin/tmp
 chown -R nobody:nogroup /srv/phpmyadmin/tmp
 

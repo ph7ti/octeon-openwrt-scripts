@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Aria2 Download Manager + AriaNg Web UI
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="aria2 aria2-openssl nginx-ssl curl unzip ca-bundle"
 opkg install $PKGS || {
@@ -11,6 +48,11 @@ opkg install $PKGS || {
 
 mkdir -p /srv/downloads /srv/ariang /etc/nginx/conf.d /var/log/nginx
 
+_SEED_ARIA2=1
+[ -n "$PERSIST_DIR" ] && [ -f "${PERSIST_DIR}/etc-config/aria2" ] && _SEED_ARIA2=0
+pa200_bind_persist /srv/downloads downloads
+pa200_bind_file /etc/config/aria2 etc-config/aria2
+if [ "$_SEED_ARIA2" = "1" ]; then
 uci -q set aria2.main.enabled='1'
 uci -q set aria2.main.user='root'
 uci -q set aria2.main.dir='/srv/downloads'
@@ -18,6 +60,7 @@ uci -q set aria2.main.rpc_listen_port='6800'
 uci -q set aria2.main.rpc_auth_method='token'
 uci -q set aria2.main.rpc_secret='pa200aria2'
 uci -q commit aria2
+fi
 
 TAG="$(curl -fsSL -H 'User-Agent: pa200-lxc' "https://api.github.com/repos/mayswind/AriaNg/releases/latest" \
 	| grep -oE '"tag_name":[[:space:]]*"[^"]+"' | head -n 1 | cut -d'"' -f4 || true)"

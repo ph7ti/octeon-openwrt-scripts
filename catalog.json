@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": "3.1.0",
+  "catalog_version": "3.2.0",
   "repo": "ph7ti/octeon-openwrt-scripts",
   "updated_at": "2026-12-10",
   "apps": [
@@ -70,6 +70,23 @@
       "description": "Enterprise 802.1X Wi-Fi (WPA2/WPA3-Enterprise) and VPN RADIUS AAA authentication server."
     },
     {
+      "id": "oauth2-proxy",
+      "name": "OAuth2-Proxy",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "oauth2-proxy",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "4180/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Reverse proxy authentication gateway adding OIDC, GitHub, Google, and Keycloak SSO in front of web apps."
+    },
+    {
       "id": "openldap",
       "name": "OpenLDAP Directory Server",
       "category": "Auth & Security",
@@ -86,6 +103,40 @@
       "web_port": 0,
       "web_path": "",
       "description": "Centralized LDAP/LDAPS enterprise identity directory pre-seeded with dc=pa200,dc=local and TLS certs."
+    },
+    {
+      "id": "ots",
+      "name": "OTS (One-Time Secret)",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "ots",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/",
+      "description": "End-to-end encrypted one-time secret and password sharing web service that burns secrets on first read."
+    },
+    {
+      "id": "step-ca",
+      "name": "Smallstep step-ca PKI",
+      "category": "Auth & Security",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "step-ca",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8443/tcp"
+      ],
+      "web_proto": "https",
+      "web_port": 8443,
+      "web_path": "/health",
+      "description": "Automated internal ACME & X.509 Certificate Authority issuing short-lived TLS certs to your LAN services."
     },
     {
       "id": "domoticz",
@@ -213,6 +264,24 @@
       "web_port": 3000,
       "web_path": "/",
       "description": "Network-wide DNS ad & tracker blocker with DoH/DoT, parental controls, and real-time query log Web UI."
+    },
+    {
+      "id": "coredns",
+      "name": "CoreDNS",
+      "category": "DNS & Privacy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "coredns",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "53/udp",
+        "53/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Extensible plugin-driven authoritative and caching DNS server written in Go."
     },
     {
       "id": "bind9",
@@ -462,6 +531,23 @@
       "description": "Fast in-memory key-value store, cache, and pub/sub broker configured with persistence enabled."
     },
     {
+      "id": "victoriametrics",
+      "name": "VictoriaMetrics TSDB",
+      "category": "Databases",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "victoriametrics",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8428/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8428,
+      "web_path": "/vmui/",
+      "description": "High-performance, low-RAM Prometheus-compatible time-series database with built-in VMUI explorer."
+    },
+    {
       "id": "aria2",
       "name": "Aria2 + AriaNg Web UI",
       "category": "Files & Media",
@@ -514,6 +600,77 @@
       "description": "Modern Flutter-built web client SPA for Jellyfin and Emby media servers served over Nginx."
     },
     {
+      "id": "kubo",
+      "name": "IPFS Kubo Node",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "kubo",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5001/tcp",
+        "8080/tcp",
+        "4001/tcp",
+        "4001/udp"
+      ],
+      "web_proto": "http",
+      "web_port": 5001,
+      "web_path": "/webui",
+      "description": "Reference Go IPFS node exposing decentralized content-addressed HTTP gateway (:8080) and WebUI (:5001)."
+    },
+    {
+      "id": "kapowarr",
+      "name": "Kapowarr",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "kapowarr",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5656/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5656,
+      "web_path": "/",
+      "description": "Automated comic & manga volume downloader and library organizer with Web UI on port 5656."
+    },
+    {
+      "id": "lidify",
+      "name": "Lidify",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "lidify",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5000/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5000,
+      "web_path": "/",
+      "description": "Music discovery & artist recommendation companion for Lidarr powered by Spotify/MusicBrainz APIs."
+    },
+    {
+      "id": "medusa",
+      "name": "Medusa",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "medusa",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8081/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8081,
+      "web_path": "/",
+      "description": "Automatic TV series library manager, episode scheduler, and Usenet/BitTorrent indexer integrator."
+    },
+    {
       "id": "minidlna",
       "name": "MiniDLNA UPnP Media",
       "category": "Files & Media",
@@ -530,6 +687,41 @@
       "web_port": 8200,
       "web_path": "/",
       "description": "Lightweight DLNA/UPnP media streaming server for Smart TVs, PS5, and media players with status UI (:8200)."
+    },
+    {
+      "id": "minio",
+      "name": "MinIO S3 Storage",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "minio",
+      "default_ram": "1024M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9000/tcp",
+        "9001/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9001,
+      "web_path": "/",
+      "description": "S3-compatible enterprise object storage server with bucket Console Web UI (:9001) and API (:9000)."
+    },
+    {
+      "id": "mylar3",
+      "name": "Mylar3",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "mylar3",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8090/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8090,
+      "web_path": "/",
+      "description": "Automated comic book PVR download and metadata manager supporting NZB, torrent clients, and CBZ/CBR."
     },
     {
       "id": "nextcloud",
@@ -635,6 +827,42 @@
       "description": "Windows/macOS/Linux SMB3 file sharing server exposing /srv/share over the LAN."
     },
     {
+      "id": "sftpgo",
+      "name": "SFTPGo File Server",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "sftpgo",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp",
+        "2022/tcp",
+        "8090/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/web/admin",
+      "description": "Full-featured SFTP, HTTP/S WebClient, and WebDAV file sharing server with SQLite backend and Web Admin UI."
+    },
+    {
+      "id": "sonobarr",
+      "name": "Sonobarr",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "sonobarr",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "5000/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 5000,
+      "web_path": "/",
+      "description": "Self-hosted Lidarr music discovery Web UI with recommendation engine and playlist matching."
+    },
+    {
       "id": "syncthing",
       "name": "Syncthing File Sync",
       "category": "Files & Media",
@@ -652,6 +880,23 @@
       "web_port": 8384,
       "web_path": "/",
       "description": "Continuous decentralized P2P encrypted file synchronization with LAN Web UI on port 8384."
+    },
+    {
+      "id": "tautulli",
+      "name": "Tautulli",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "tautulli",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8181/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8181,
+      "web_path": "/",
+      "description": "Python-based web monitoring, analytics, and notifications dashboard for Plex Media Server."
     },
     {
       "id": "transmission",
@@ -691,6 +936,40 @@
       "description": "IPTV, SAT>IP, and DVB-T/C/S TV streaming server and PVR recorder with Web UI (:9981) and HTSP (:9982)."
     },
     {
+      "id": "upgopher",
+      "name": "Upgopher LAN Share",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "upgopher",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9090/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9090,
+      "web_path": "/",
+      "description": "Lightweight browser-based file upload and download server for instant LAN file sharing on port 9090."
+    },
+    {
+      "id": "versitygw",
+      "name": "VersityGW S3 Gateway",
+      "category": "Files & Media",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "versitygw",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "7070/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Ultra-fast S3 API gateway mapping directly onto local POSIX storage (/srv/versitygw-data) on port 7070."
+    },
+    {
       "id": "apcupsd",
       "name": "apcupsd APC UPS Daemon",
       "category": "Monitoring & Alerts",
@@ -706,6 +985,23 @@
       "web_port": 0,
       "web_path": "",
       "description": "APC Back-UPS / Smart-UPS network daemon exposing NIS telemetry on TCP 3551 for LAN clients and dashboards."
+    },
+    {
+      "id": "apprise-api",
+      "name": "Apprise-API",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "apprise-api",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8000/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8000,
+      "web_path": "/",
+      "description": "Universal push notification REST gateway supporting 90+ services (Telegram, Discord, Slack, Ntfy, Email) via Gunicorn + Nginx."
     },
     {
       "id": "asterisk",
@@ -724,6 +1020,23 @@
       "web_port": 0,
       "web_path": "",
       "description": "Full Asterisk 20 SIP/PJSIP IP-PBX telephony server with RTP media engine for homelab & corporate VoIP."
+    },
+    {
+      "id": "prometheus-blackbox-exporter",
+      "name": "Blackbox Exporter",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "blackbox",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9115/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9115,
+      "web_path": "/",
+      "description": "Synthetic network prober monitoring external/LAN HTTP, HTTPS TLS certs, DNS, TCP, and ICMP endpoints."
     },
     {
       "id": "nagios",
@@ -760,6 +1073,23 @@
       "description": "Per-second interactive telemetry and real-time performance dashboard accessible on port 19999."
     },
     {
+      "id": "ntfy",
+      "name": "Ntfy Push Notifications",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "ntfy",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Simple HTTP pub/sub notification server for curl scripts, cron alerts, and Android/iOS push clients."
+    },
+    {
       "id": "nut-ups",
       "name": "NUT UPS Monitor Server",
       "category": "Monitoring & Alerts",
@@ -794,6 +1124,23 @@
       "description": "LAN ARP/ICMP device presence monitor and unknown host alert dashboard with arp-scan, fping, nmap, and Python 3."
     },
     {
+      "id": "prometheus-alertmanager",
+      "name": "Prometheus Alertmanager",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "alertmanager",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9093/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9093,
+      "web_path": "/",
+      "description": "Alert deduplication, grouping, silencing, and notification router for Prometheus metrics."
+    },
+    {
       "id": "prometheus-exporter",
       "name": "Prometheus Node Exporter",
       "category": "Monitoring & Alerts",
@@ -809,6 +1156,40 @@
       "web_port": 9100,
       "web_path": "/metrics",
       "description": "Native OpenWrt Lua/uhttpd Prometheus metrics exporter (sys, hwmon, netstat) ready for Grafana scraping on :9100."
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus Server",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "prometheus",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9090/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9090,
+      "web_path": "/",
+      "description": "Industry-standard time-series monitoring engine, PromQL query console, and scrape target manager."
+    },
+    {
+      "id": "scraparr",
+      "name": "Scraparr (*arr Exporter)",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "scraparr",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "7100/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 7100,
+      "web_path": "/metrics",
+      "description": "Prometheus metrics exporter for Sonarr, Radarr, Lidarr, Readarr, and Prowlarr exposing /metrics on port 7100."
     },
     {
       "id": "telegraf",
@@ -844,6 +1225,25 @@
       "web_port": 0,
       "web_path": "",
       "description": "Low-latency encrypted Mumble voice chat server with auto-generated TLS certificate on port 64738."
+    },
+    {
+      "id": "victorialogs",
+      "name": "VictoriaLogs Server",
+      "category": "Monitoring & Alerts",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "victorialogs",
+      "default_ram": "512M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9428/tcp",
+        "5140/tcp",
+        "5140/udp"
+      ],
+      "web_proto": "http",
+      "web_port": 9428,
+      "web_path": "/select/vmui/",
+      "description": "Fast, compressed self-hosted log management and Syslog/JSON collector with built-in VMUI query dashboard."
     },
     {
       "id": "vnstat",
@@ -961,6 +1361,23 @@
       "web_port": 80,
       "web_path": "/",
       "description": "Fast self-hosted RSS/Atom news aggregator (PHP 8.3 + SQLite) with mobile app API support."
+    },
+    {
+      "id": "glance",
+      "name": "Glance Dashboard",
+      "category": "Productivity & Tools",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "glance",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/",
+      "description": "Sleek YAML-configured self-hosted homelab dashboard aggregating bookmarks, RSS, DNS stats, and widgets."
     },
     {
       "id": "glpi",
@@ -1252,6 +1669,24 @@
       "description": "Full WordPress self-hosted blog & portal running Nginx + PHP 8.3 FPM + dedicated embedded MariaDB 11.4 database."
     },
     {
+      "id": "caddy",
+      "name": "Caddy 2 Web & Proxy",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "caddy",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp",
+        "443/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 80,
+      "web_path": "/",
+      "description": "Modern zero-config web server and automatic HTTPS reverse proxy powered by Caddy 2."
+    },
+    {
       "id": "haproxy",
       "name": "HAProxy 3.0 Load Balancer",
       "category": "Proxy",
@@ -1359,6 +1794,25 @@
       "description": "Isolated Tor anonymity router exposing LAN SOCKS5 (:9050) and HTTP proxy via Privoxy (:8118)."
     },
     {
+      "id": "traefik",
+      "name": "Traefik 3 Edge Router",
+      "category": "Proxy",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "traefik",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "80/tcp",
+        "443/tcp",
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/dashboard/",
+      "description": "Dynamic cloud-edge HTTP/TCP reverse proxy and load balancer with live dashboard on port 8080."
+    },
+    {
       "id": "xray-core",
       "name": "Xray-core Proxy Platform",
       "category": "Proxy",
@@ -1409,6 +1863,21 @@
       "description": "Zero-Trust Cloudflare Tunnel daemon to securely publish internal LAN services without opening WAN ports."
     },
     {
+      "id": "cloudflare-ddns",
+      "name": "Cloudflare-DDNS (Go)",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "cf-ddns",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Ultra-lightweight Favonia Cloudflare Dynamic DNS updater supporting IPv4/IPv6 and proxied records."
+    },
+    {
       "id": "ddns-client",
       "name": "DDNS Client (OpenWrt)",
       "category": "VPN & Network",
@@ -1422,6 +1891,23 @@
       "web_port": 0,
       "web_path": "",
       "description": "Native OpenWrt ddns-scripts Dynamic DNS updater supporting Cloudflare, DuckDNS, No-IP, Porkbun, GoDaddy, and RFC2136."
+    },
+    {
+      "id": "ddns-updater",
+      "name": "DDNS-Updater Web UI",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "ddns-updater",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8000/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8000,
+      "web_path": "/",
+      "description": "Multi-provider Dynamic DNS updater daemon (Cloudflare, DuckDNS, GoDaddy, Namecheap, Porkbun) with Web UI."
     },
     {
       "id": "frp",
@@ -1440,6 +1926,26 @@
       "web_port": 7500,
       "web_path": "/",
       "description": "High-performance NAT traversal and reverse tunnel server (frps :7000) with built-in Web Dashboard (:7500)."
+    },
+    {
+      "id": "gluetun",
+      "name": "Gluetun VPN Gateway",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "gluetun",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8888/tcp",
+        "8388/tcp",
+        "8000/tcp"
+      ],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "needs_tun": true,
+      "description": "Swiss-army VPN client container exposing HTTP/Shadowsocks proxy gateways over WireGuard or OpenVPN."
     },
     {
       "id": "kea-dhcp",
@@ -1491,6 +1997,21 @@
       "web_port": 0,
       "web_path": "",
       "description": "Open-source WireGuard Zero-Trust mesh VPN peer \u2014 run 'netbird up --setup-key <KEY>' in Console."
+    },
+    {
+      "id": "newt",
+      "name": "Newt (Pangolin Tunnel)",
+      "category": "VPN & Network",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "newt",
+      "default_ram": "128M",
+      "default_cpus": "0-1",
+      "ports": [],
+      "web_proto": "",
+      "web_port": 0,
+      "web_path": "",
+      "description": "Userspace WireGuard reverse tunnel client connecting internal homelab services to a Pangolin edge node."
     },
     {
       "id": "ocserv",
@@ -1604,6 +2125,23 @@
       "description": "Lightweight self-hosted Git repository server over OpenSSH with /srv/git initialized and ready."
     },
     {
+      "id": "goatcounter",
+      "name": "GoatCounter Analytics",
+      "category": "Web & Dev",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "goatcounter",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "8080/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 8080,
+      "web_path": "/",
+      "description": "Lightweight, cookie-free, privacy-respecting web traffic analytics backed by embedded SQLite."
+    },
+    {
       "id": "matomo",
       "name": "Matomo Analytics",
       "category": "Web & Dev",
@@ -1639,6 +2177,25 @@
       "description": "High-performance Nginx SSL web server with PHP 8.3 FPM, SQLite/PDO, cURL, mbstring, and OPcache."
     },
     {
+      "id": "nginx-ui",
+      "name": "Nginx-UI Console",
+      "category": "Web & Dev",
+      "distro": "openwrt",
+      "arch": "mips64",
+      "default_name": "nginx-ui",
+      "default_ram": "256M",
+      "default_cpus": "0-1",
+      "ports": [
+        "9000/tcp",
+        "80/tcp",
+        "443/tcp"
+      ],
+      "web_proto": "http",
+      "web_port": 9000,
+      "web_path": "/",
+      "description": "Modern web management dashboard for Nginx vhosts, TLS certificates, live logs, and reverse proxy rules."
+    },
+    {
       "id": "typecho",
       "name": "Typecho Blog",
       "category": "Web & Dev",
@@ -1656,7 +2213,7 @@
       "description": "Ultra-lightweight Markdown PHP 8.3 blogging engine pre-installed with SQLite3 and Nginx."
     }
   ],
-  "version": "3.0",
+  "version": "3.2.0",
   "repository": "https://github.com/ph7ti/octeon-openwrt-scripts",
   "arch": "mips64_octeonplus",
   "base_os": "OpenWrt 24.10 Lite (Slim Server)"

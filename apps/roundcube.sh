@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Roundcube Webmail (PHP 8.3 + SQLite)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 PKGS="nginx-ssl curl tar gzip ca-bundle php8-cli php8-fpm php8-mod-ctype php8-mod-curl php8-mod-dom php8-mod-exif php8-mod-fileinfo php8-mod-filter php8-mod-gd php8-mod-iconv php8-mod-imap php8-mod-intl php8-mod-mbstring php8-mod-opcache php8-mod-openssl php8-mod-pdo php8-mod-pdo-sqlite php8-mod-session php8-mod-sockets php8-mod-sqlite3 php8-mod-xml php8-mod-zip"
 opkg install $PKGS || {
@@ -17,7 +54,10 @@ TGZ_URL="${TGZ_URL:-https://github.com/roundcube/roundcubemail/releases/download
 curl -fsSL "$TGZ_URL" -o /srv/roundcube.tar.gz
 tar -xzf /srv/roundcube.tar.gz -C /srv/roundcube --strip-components=1
 rm -f /srv/roundcube.tar.gz
+pa200_bind_persist /srv/roundcube/db roundcube-db nobody:nogroup
+pa200_bind_persist /srv/roundcube/config roundcube-config nobody:nogroup
 
+if [ ! -f /srv/roundcube/config/config.inc.php ]; then
 DES_KEY="$(tr -dc 'a-zA-Z0-9' </dev/urandom 2>/dev/null | head -c 24 || echo 'pa200RoundcubeDesKey1234')"
 cat > /srv/roundcube/config/config.inc.php <<PHP
 <?php
@@ -31,9 +71,10 @@ cat > /srv/roundcube/config/config.inc.php <<PHP
 \$config['enable_installer'] = true;
 PHP
 
-chown -R nobody:nogroup /srv/roundcube/temp /srv/roundcube/logs /srv/roundcube/db
-php-cli /srv/roundcube/bin/initdb.sh --dir=/srv/roundcube/SQL >/dev/null 2>&1 || true
-chown -R nobody:nogroup /srv/roundcube/db
+fi
+chown -R nobody:nogroup /srv/roundcube/temp /srv/roundcube/logs /srv/roundcube/db/
+[ -s /srv/roundcube/db/sqlite.db ] || php-cli /srv/roundcube/bin/initdb.sh --dir=/srv/roundcube/SQL >/dev/null 2>&1 || true
+chown -R nobody:nogroup /srv/roundcube/db/
 
 cat > /etc/nginx/conf.d/pa200-roundcube.conf <<'NGINX'
 server {

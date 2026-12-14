@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: Radicale 3 CalDAV / CardDAV Server
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 opkg install radicale3 || {
 	sleep 3
@@ -9,8 +46,11 @@ opkg install radicale3 || {
 }
 
 mkdir -p /srv/radicale/collections /etc/radicale3
+pa200_bind_persist /srv/radicale/collections radicale-collections
+pa200_bind_persist /etc/radicale3 radicale-config
 
-cat > /etc/radicale3/config <<'CONF'
+if [ ! -f /etc/radicale3/config ]; then
+	cat > /etc/radicale3/config <<'CONF'
 [server]
 hosts = 0.0.0.0:5232
 
@@ -23,6 +63,7 @@ filesystem_folder = /srv/radicale/collections
 [web]
 type = internal
 CONF
+fi
 
 if [ -f /etc/config/radicale3 ]; then
 	uci -q set radicale3.server.hosts='0.0.0.0:5232' || true
@@ -32,9 +73,9 @@ if [ -f /etc/config/radicale3 ]; then
 fi
 
 if grep -q '^radicale3:' /etc/passwd 2>/dev/null; then
-	chown -R radicale3:radicale3 /srv/radicale
+	chown -R radicale3:radicale3 /srv/radicale/ /srv/radicale/collections/
 elif grep -q '^radicale:' /etc/passwd 2>/dev/null; then
-	chown -R radicale:radicale /srv/radicale
+	chown -R radicale:radicale /srv/radicale/ /srv/radicale/collections/
 fi
 
 if [ ! -x /etc/init.d/radicale3 ] && [ ! -x /etc/init.d/radicale ]; then

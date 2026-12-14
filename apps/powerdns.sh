@@ -1,6 +1,43 @@
 #!/bin/sh
 # PA-200 Community Script: PowerDNS Authoritative Server (SQLite3 + REST API)
 set -eu
+PERSIST_DIR=""
+if [ -n "${PA200_DATA_DIR:-}" ] && [ -d "$PA200_DATA_DIR" ]; then
+	PERSIST_DIR="${PA200_DATA_DIR%/}"
+elif grep -qE '[[:space:]]/data[[:space:]]' /proc/mounts 2>/dev/null; then
+	PERSIST_DIR="/data"
+fi
+pa200_bind_persist() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="${1%/}"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$_target" "$(dirname "$_local")"
+	if [ ! -L "$_local" ]; then
+		if [ -d "$_local" ]; then
+			for _f in "$_local"/* "$_local"/.[!.]* "$_local"/..?*; do
+				[ -e "$_f" ] || continue
+				_bn="$(basename "$_f")"
+				[ -e "${_target}/${_bn}" ] || cp -a "$_f" "${_target}/"
+			done
+			rm -rf "$_local"
+		fi
+		ln -s "$_target" "$_local"
+	fi
+	if [ -n "${3:-}" ]; then
+		chown -R "$3" "$_target" 2>/dev/null || true
+	fi
+}
+pa200_bind_file() {
+	[ -n "${PERSIST_DIR:-}" ] || return 0
+	_local="$1"
+	_target="${PERSIST_DIR}/${2#/}"
+	mkdir -p "$(dirname "$_target")" "$(dirname "$_local")"
+	[ -e "$_target" ] || { [ -e "$_local" ] && [ ! -L "$_local" ] && cp -a "$_local" "$_target"; } || true
+	if [ ! -L "$_local" ]; then
+		rm -f "$_local"
+		ln -s "$_target" "$_local"
+	fi
+}
 opkg update
 opkg install pdns pdns-backend-sqlite3 pdns-tools sqlite3-cli || {
 	sleep 3
@@ -9,6 +46,8 @@ opkg install pdns pdns-backend-sqlite3 pdns-tools sqlite3-cli || {
 }
 
 mkdir -p /srv/pdns /etc/powerdns /var/run/pdns
+pa200_bind_persist /srv/pdns pdns-data pdns:pdns
+pa200_bind_persist /etc/powerdns powerdns-config
 
 if [ ! -f /srv/pdns/pdns.sqlite3 ]; then
 	SCHEMA="$(find /usr/share -name '*sqlite3*.sql' 2>/dev/null | head -n 1 || true)"
@@ -93,7 +132,8 @@ SQL
 	fi
 fi
 
-cat > /etc/powerdns/pdns.conf <<'CONF'
+if [ ! -f /etc/powerdns/pdns.conf ]; then
+	cat > /etc/powerdns/pdns.conf <<'CONF'
 launch=gsqlite3
 gsqlite3-database=/srv/pdns/pdns.sqlite3
 local-address=0.0.0.0
@@ -105,10 +145,11 @@ webserver-address=0.0.0.0
 webserver-port=8081
 webserver-allow-from=127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
 CONF
+fi
 
 # Ensure powerdns user (if present) can read/write SQLite DB
 if grep -q '^pdns:' /etc/passwd 2>/dev/null; then
-	chown -R pdns:pdns /srv/pdns /var/run/pdns
+	chown -R pdns:pdns /srv/pdns/ /var/run/pdns
 fi
 
 /etc/init.d/pdns enable
